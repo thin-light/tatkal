@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RailBlitz — Indian Railway Tatkal Booking & Assistant</title>
+  <title>RailBlitz — Dynamic Indian Railway Tatkal Booking & Data Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -78,26 +78,30 @@
           <div>
             <div class="font-extrabold text-base sm:text-lg leading-none tracking-tight flex items-center gap-1.5">
               RailBlitz
-              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/15 text-saffron-400">Tatkal</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/15 text-saffron-400">Dynamic</span>
             </div>
-            <div class="text-[11px] text-blue-200 leading-tight mt-0.5 hidden sm:block">Indian Railways Fast Booking Simulator</div>
+            <div class="text-[11px] text-blue-200 leading-tight mt-0.5 hidden sm:block">Editable Tatkal Booking &amp; Backend-Ready Client</div>
           </div>
         </button>
 
         <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-1 bg-rail-950/50 p-1 rounded-xl" aria-label="Primary">
-          <button data-tab="search" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
-            <i data-lucide="search" class="w-4 h-4"></i> Search &amp; Book
+        <nav class="hidden lg:flex items-center gap-1 bg-rail-950/50 p-1 rounded-xl" aria-label="Primary">
+          <button data-tab="search" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="search" class="w-4 h-4"></i> Search
           </button>
-          <button data-tab="master" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <button data-tab="data" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="database" class="w-4 h-4"></i> Manage Data
+            <span id="navTrainCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15">0</span>
+          </button>
+          <button data-tab="master" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
             <i data-lucide="users" class="w-4 h-4"></i> Master List
             <span id="navMasterCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15">0</span>
           </button>
-          <button data-tab="calculator" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <button data-tab="calculator" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
             <i data-lucide="calculator" class="w-4 h-4"></i> Fare &amp; Rules
           </button>
-          <button data-tab="bookings" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
-            <i data-lucide="ticket" class="w-4 h-4"></i> My Bookings
+          <button data-tab="bookings" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="ticket" class="w-4 h-4"></i> Bookings
             <span id="navBookingCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15">0</span>
           </button>
         </nav>
@@ -108,16 +112,20 @@
             <div class="text-[10px] uppercase tracking-wider text-blue-200 leading-none">IST Live</div>
             <div id="liveIstClock" class="text-xs sm:text-sm font-bold tabular-nums text-saffron-400 leading-tight mt-0.5">--:--:--</div>
           </div>
-          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Toggle Menu">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Toggle Menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
       <!-- Mobile Nav Drawer -->
-      <nav id="mobileNav" class="hidden md:hidden pb-3 pt-1 border-t border-white/10 flex flex-col gap-1" aria-label="Mobile">
+      <nav id="mobileNav" class="hidden lg:hidden pb-3 pt-1 border-t border-white/10 flex flex-col gap-1" aria-label="Mobile">
         <button data-tab="search" class="nav-tab-mobile text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
           <i data-lucide="search" class="w-4 h-4"></i> Search &amp; Book
+        </button>
+        <button data-tab="data" class="nav-tab-mobile text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
+          <span class="flex items-center gap-2"><i data-lucide="database" class="w-4 h-4"></i> Manage Data (Stations &amp; Trains)</span>
+          <span id="mobileTrainCount" class="text-xs px-2 py-0.5 rounded-full bg-white/15">0</span>
         </button>
         <button data-tab="master" class="nav-tab-mobile text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
           <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4"></i> Master List</span>
@@ -137,17 +145,17 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
 
-    <!-- Simulation Notice Strip -->
-    <div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl px-4 py-2.5 flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm no-print">
+    <!-- Status Strip -->
+    <div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm no-print">
       <div class="flex items-start sm:items-center gap-2">
         <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5 sm:mt-0"></i>
         <span>
-          <strong>Booking Simulator &amp; Prep Tool:</strong> Uses verified Indian Railways schedules and 2025/2026 IRCTC Tatkal rules &amp; charges. Availability, OTPs, and PNRs are simulated locally—no real tickets or payments are processed.
+          <strong>Data Mode: <span id="dataModeLabel">Local Editable Store</span></strong> — Type any station code/name, edit or add trains in <strong>Manage Data</strong>, import/export JSON, or connect your own REST backend API URL. (Simulated booking only; no real tickets or payments.)
         </span>
       </div>
-      <span class="shrink-0 hidden sm:inline-flex items-center gap-1 font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full text-xs">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Aadhaar Rule Ready
-      </span>
+      <button id="openDataSettingsQuick" class="shrink-0 inline-flex items-center gap-1 font-semibold text-rail-700 bg-white border border-blue-200 hover:bg-rail-50 px-2.5 py-1 rounded-full text-xs self-start sm:self-auto">
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Edit Data
+      </button>
     </div>
 
     <!-- TAB 1: SEARCH & BOOK -->
@@ -162,7 +170,7 @@
               <span class="w-2 h-2 rounded-full bg-saffron-400 animate-pulse"></span>
               D-1 Tatkal Booking Windows (IST)
             </div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Beat the 10:00 AM Rush. Prep &amp; Book Fast.</h1>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Search Any Route. Edit Everything.</h1>
             <p class="text-xs sm:text-sm text-blue-100 max-w-2xl">
               Agents are restricted for the first 30 minutes (<span class="font-semibold text-white">10:00–10:30 AM</span> AC, <span class="font-semibold text-white">11:00–11:30 AM</span> Non-AC). Aadhaar OTP authentication is mandatory for online bookings.
             </p>
@@ -191,17 +199,10 @@
       <!-- Search Card -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-          <!-- From -->
-          <div class="md:col-span-3">
-            <label for="fromStation" class="block text-xs font-semibold text-slate-600 mb-1">From Station</label>
-            <div class="relative">
-              <select id="fromStation" class="w-full h-11 pl-3 pr-8 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white focus:border-rail-600 focus:ring-2 focus:ring-rail-100 outline-none">
-                <option value="LKO">Lucknow (LKO / LJN / ASH)</option>
-                <option value="NDLS">New Delhi (NDLS)</option>
-                <option value="CSMT">Mumbai CSMT (CSMT)</option>
-                <option value="LTT">Mumbai LTT (LTT)</option>
-              </select>
-            </div>
+          <!-- From (Editable Typeahead) -->
+          <div class="md:col-span-3 relative">
+            <label for="fromInput" class="block text-xs font-semibold text-slate-600 mb-1">From Station (Type Name or Code)</label>
+            <input id="fromInput" type="text" autocomplete="off" list="stationDatalist" placeholder="e.g., LKO or Lucknow" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white focus:border-rail-600 focus:ring-2 focus:ring-rail-100 outline-none" />
           </div>
 
           <!-- Swap Button -->
@@ -211,15 +212,10 @@
             </button>
           </div>
 
-          <!-- To -->
-          <div class="md:col-span-3">
-            <label for="toStation" class="block text-xs font-semibold text-slate-600 mb-1">To Station</label>
-            <select id="toStation" class="w-full h-11 pl-3 pr-8 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white focus:border-rail-600 focus:ring-2 focus:ring-rail-100 outline-none">
-              <option value="NDLS">New Delhi (NDLS)</option>
-              <option value="LKO">Lucknow (LKO / LJN / ASH)</option>
-              <option value="CSMT">Mumbai CSMT (CSMT)</option>
-              <option value="LTT">Mumbai LTT (LTT)</option>
-            </select>
+          <!-- To (Editable Typeahead) -->
+          <div class="md:col-span-3 relative">
+            <label for="toInput" class="block text-xs font-semibold text-slate-600 mb-1">To Station (Type Name or Code)</label>
+            <input id="toInput" type="text" autocomplete="off" list="stationDatalist" placeholder="e.g., NDLS or New Delhi" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white focus:border-rail-600 focus:ring-2 focus:ring-rail-100 outline-none" />
           </div>
 
           <!-- Journey Date -->
@@ -234,7 +230,38 @@
             <select id="quotaSelect" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-saffron-50 text-sm font-bold text-slate-900 focus:border-saffron-500 focus:ring-2 focus:ring-saffron-100 outline-none">
               <option value="TQ">Tatkal (TQ)</option>
               <option value="PT">Premium Tatkal (PT)</option>
+              <option value="GN">General (GN)</option>
             </select>
+          </div>
+        </div>
+
+        <datalist id="stationDatalist"></datalist>
+
+        <!-- Secondary Search & Departure Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-slate-100">
+          <div class="sm:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+            <input id="trainQueryInput" type="text" placeholder="Filter by train name, number (e.g. 12229), or 'all'..." class="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm outline-none focus:bg-white focus:border-rail-600" />
+          </div>
+          <div class="sm:col-span-3">
+            <select id="timeSlotFilter" class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 outline-none focus:border-rail-600">
+              <option value="ALL">Any Departure Time</option>
+              <option value="MORNING">Morning (04:00–12:00)</option>
+              <option value="AFTERNOON">Afternoon (12:00–18:00)</option>
+              <option value="EVENING">Evening (18:00–22:00)</option>
+              <option value="NIGHT">Night (22:00–04:00)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="showAllToggle" type="checkbox" class="accent-rail-700" />
+              Show All Trains
+            </label>
+          </div>
+          <div class="sm:col-span-2">
+            <button id="quickClearBtn" type="button" class="w-full h-10 px-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+              Clear Filters
+            </button>
           </div>
         </div>
 
@@ -244,17 +271,21 @@
             <span class="text-xs font-semibold text-slate-500 shrink-0">Popular:</span>
             <button data-route="LKO-NDLS" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">LKO → NDLS</button>
             <button data-route="LKO-CSMT" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">LKO → CSMT</button>
-            <button data-route="LKO-LTT" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">LKO → LTT</button>
-            <button data-route="NDLS-LKO" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">NDLS → LKO</button>
+            <button data-route="NDLS-MMCT" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">NDLS → MMCT</button>
+            <button data-route="NDLS-HWH" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">NDLS → HWH</button>
+            <button data-route="MAS-SBC" class="quick-route shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rail-50 hover:text-rail-900 transition-colors">MAS → SBC</button>
           </div>
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="classFilterGroup">
             <span class="text-xs font-semibold text-slate-500 shrink-0 mr-0.5">Class:</span>
             <button data-cls="ALL" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">All</button>
+            <button data-cls="1A" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">1A</button>
             <button data-cls="2A" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">2A</button>
             <button data-cls="3A" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">3A</button>
+            <button data-cls="3E" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">3E</button>
             <button data-cls="CC" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">CC</button>
             <button data-cls="EC" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">EC</button>
             <button data-cls="SL" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">SL</button>
+            <button data-cls="2S" class="cls-chip shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">2S</button>
           </div>
         </div>
       </div>
@@ -265,14 +296,16 @@
           <h2 id="resultsTitle" class="text-base sm:text-lg font-bold text-slate-900">Available Trains</h2>
           <p id="resultsSubtitle" class="text-xs text-slate-500">Showing Tatkal fares (Illustrative base fare + exact IRCTC Tatkal charge)</p>
         </div>
-        <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-2 text-xs flex-wrap">
           <button id="refreshAvailBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Status
           </button>
           <select id="sortTrainsSelect" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 outline-none focus:border-rail-600">
             <option value="dep">Sort: Departure</option>
+            <option value="arr">Sort: Arrival</option>
             <option value="dur">Sort: Fastest</option>
             <option value="fare">Sort: Lowest Fare</option>
+            <option value="name">Sort: Train Name</option>
           </select>
         </div>
       </div>
@@ -281,7 +314,169 @@
       <div id="trainResults" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 2: MASTER LIST -->
+    <!-- TAB 2: MANAGE DATA (EDITABLE STATIONS, TRAINS, JSON IMPORT/EXPORT & API CONNECTOR) -->
+    <section id="tab-data" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Manage Stations, Trains &amp; API Source</h1>
+          <p class="text-xs sm:text-sm text-slate-600">Nothing is locked down: add your own stations, edit trains and fares, import/export JSON, or connect to your Express/PostgreSQL backend URL.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="exportJsonBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-800">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-800 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="resetDefaultDataBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-xs font-semibold text-rose-700">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Remote REST API Connector -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="plug-zap" class="w-4 h-4 text-saffron-600"></i> Backend API Connector (Optional)
+            </h2>
+            <p class="text-xs text-slate-500">Point this app to a deployed HTTPS backend (like the included Node.js/Express server) to load live stations &amp; trains from a real database.</p>
+          </div>
+          <span id="apiStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 self-start sm:self-auto">Using Local Store</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="apiUrlInput" type="url" placeholder="https://your-backend.example.com (expects /api/stations & /api/trains)" class="flex-1 h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+          <button id="fetchApiBtn" type="button" class="h-10 px-4 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-xs sm:text-sm font-semibold shrink-0 inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="cloud-download" class="w-4 h-4"></i> Fetch From API
+          </button>
+          <button id="clearApiBtn" type="button" class="h-10 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 shrink-0">
+            Disconnect
+          </button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Train Form + Custom Station Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Train Editor -->
+        <form id="trainForm" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 id="trainFormTitle" class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-rail-600"></i> Add / Edit Train
+            </h2>
+            <button type="button" id="cancelTrainEditBtn" class="hidden text-xs font-semibold text-slate-600 hover:underline">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="editTrainOriginalNo" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tNumber" class="block text-xs font-semibold text-slate-600 mb-1">Train No.</label>
+              <input id="tNumber" type="text" required maxlength="6" placeholder="e.g., 12951" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="tName" class="block text-xs font-semibold text-slate-600 mb-1">Train Name</label>
+              <input id="tName" type="text" required maxlength="40" placeholder="e.g., Mumbai Rajdhani Exp" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="tFrom" class="block text-xs font-semibold text-slate-600 mb-1">From Code</label>
+              <input id="tFrom" type="text" required list="stationDatalist" maxlength="5" placeholder="LKO" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm uppercase outline-none focus:border-rail-600" />
+            </div>
+            <div>
+              <label for="tTo" class="block text-xs font-semibold text-slate-600 mb-1">To Code</label>
+              <input id="tTo" type="text" required list="stationDatalist" maxlength="5" placeholder="NDLS" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm uppercase outline-none focus:border-rail-600" />
+            </div>
+            <div>
+              <label for="tDep" class="block text-xs font-semibold text-slate-600 mb-1">Dep (HH:MM)</label>
+              <input id="tDep" type="time" required value="21:00" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+            <div>
+              <label for="tArr" class="block text-xs font-semibold text-slate-600 mb-1">Arr (HH:MM)</label>
+              <input id="tArr" type="time" required value="06:30" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tDurLabel" class="block text-xs font-semibold text-slate-600 mb-1">Duration</label>
+              <input id="tDurLabel" type="text" required placeholder="9h 30m" value="9h 30m" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+            <div>
+              <label for="tRuns" class="block text-xs font-semibold text-slate-600 mb-1">Runs Days</label>
+              <input id="tRuns" type="text" required placeholder="Daily" value="Daily" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label for="tTag" class="block text-xs font-semibold text-slate-600 mb-1">Tag (Optional)</label>
+              <input id="tTag" type="text" maxlength="20" placeholder="Custom Train" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-600 mb-1.5">Base Fares by Class (₹ — leave blank to omit class)</div>
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <div><label class="block text-[10px] font-bold text-slate-500">1A</label><input id="fc_1A" type="number" min="0" placeholder="—" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">2A</label><input id="fc_2A" type="number" min="0" placeholder="1200" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">3A</label><input id="fc_3A" type="number" min="0" placeholder="850" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">3E</label><input id="fc_3E" type="number" min="0" placeholder="—" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">CC</label><input id="fc_CC" type="number" min="0" placeholder="—" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">EC</label><input id="fc_EC" type="number" min="0" placeholder="—" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">SL</label><input id="fc_SL" type="number" min="0" placeholder="320" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500">2S</label><input id="fc_2S" type="number" min="0" placeholder="—" class="w-full h-9 px-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600" /></div>
+            </div>
+          </div>
+          <button type="submit" id="saveTrainBtn" class="w-full h-10 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-sm font-semibold transition-colors">
+            Save Train
+          </button>
+        </form>
+
+        <!-- Custom Station Editor -->
+        <form id="stationForm" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5 h-fit">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="map-pin-plus" class="w-4 h-4 text-saffron-600"></i> Add Custom Station
+          </h2>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="sCode" class="block text-xs font-semibold text-slate-600 mb-1">Code</label>
+              <input id="sCode" type="text" required maxlength="6" placeholder="CNB" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm uppercase outline-none focus:border-rail-600" />
+            </div>
+            <div class="col-span-2">
+              <label for="sName" class="block text-xs font-semibold text-slate-600 mb-1">Station / City Name</label>
+              <input id="sName" type="text" required maxlength="32" placeholder="Kanpur Central" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
+            </div>
+          </div>
+          <button type="submit" class="w-full h-10 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-rail-950 text-sm font-bold transition-colors">
+            Add Station to Directory
+          </button>
+          <div class="pt-2 border-t border-slate-100">
+            <div class="text-xs font-semibold text-slate-600 mb-2">Stations Directory (<span id="stationCountLabel">0</span>)</div>
+            <div id="stationChipList" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Editable Train Directory Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="font-bold text-slate-900 text-sm sm:text-base">All Trains in Store (<span id="manageTrainCount">0</span>)</h2>
+          <input id="manageTrainSearch" type="text" placeholder="Filter directory..." class="h-9 px-3 rounded-lg border border-slate-300 text-xs outline-none focus:border-rail-600 w-full sm:w-56" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2.5">Train</th>
+                <th class="px-4 py-2.5">Route</th>
+                <th class="px-4 py-2.5">Timing</th>
+                <th class="px-4 py-2.5">Classes</th>
+                <th class="px-4 py-2.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manageTrainRows" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTER LIST -->
     <section id="tab-master" class="tab-panel hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -363,7 +558,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: FARE CALCULATOR & RULES -->
+    <!-- TAB 4: FARE CALCULATOR & RULES -->
     <section id="tab-calculator" class="tab-panel hidden space-y-5">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tatkal Fare Calculator &amp; IRCTC Rules</h1>
@@ -460,7 +655,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: MY BOOKINGS -->
+    <!-- TAB 5: MY BOOKINGS -->
     <section id="tab-bookings" class="tab-panel hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -475,7 +670,6 @@
   <!-- Booking Checkout Modal -->
   <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
-      <!-- Modal Header -->
       <div class="bg-rail-900 text-white px-5 py-4 flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div id="bmSubtitle" class="text-xs font-semibold text-saffron-400 uppercase tracking-wider">Fast Tatkal Checkout</div>
@@ -486,14 +680,8 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <!-- Stepper -->
       <div class="bg-slate-50 border-b border-slate-200 px-5 py-2.5 flex items-center gap-2 text-xs font-semibold overflow-x-auto no-scrollbar" id="bmStepper"></div>
-
-      <!-- Body -->
       <div id="bmBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
-      <!-- Footer -->
       <div id="bmFooter" class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 flex items-center justify-between gap-3"></div>
     </div>
   </div>
@@ -528,14 +716,14 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white mt-8 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>RailBlitz Tatkal Companion • Simulated preview using verified IRCTC rules &amp; train timings</span>
+      <span>RailBlitz Dynamic • Editable Local Store + Optional REST Backend API</span>
       <span>AC Window: 10:00 AM IST • Non-AC Window: 11:00 AM IST</span>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // 1. VERIFIED DATA & IRCTC RULES
+    // 1. IRCTC TATKAL RULES & DEFAULT EDITABLE SEED DATA
     // =========================================================================
     const TATKAL_RULES = {
       '2S': { name: 'Second Sitting', pct: 0.10, min: 10, max: 15, window: 'NON_AC', openTime: '11:00 AM IST' },
@@ -544,164 +732,82 @@
       '3A': { name: 'AC 3 Tier', pct: 0.30, min: 300, max: 400, window: 'AC', openTime: '10:00 AM IST' },
       '3E': { name: 'AC 3 Economy', pct: 0.30, min: 300, max: 400, window: 'AC', openTime: '10:00 AM IST' },
       '2A': { name: 'AC 2 Tier', pct: 0.30, min: 400, max: 500, window: 'AC', openTime: '10:00 AM IST' },
+      '1A': { name: 'AC First Class', pct: 0.30, min: 400, max: 500, window: 'AC', openTime: '10:00 AM IST' },
       'EC': { name: 'Executive Chair', pct: 0.30, min: 400, max: 500, window: 'AC', openTime: '10:00 AM IST' },
     };
 
-    const STATIONS = {
-      LKO: 'Lucknow',
+    const ALL_CLASSES = ['1A', '2A', '3A', '3E', 'CC', 'EC', 'SL', '2S'];
+
+    const DEFAULT_STATIONS = {
+      LKO: 'Lucknow NR',
+      LJN: 'Lucknow Jn',
+      ASH: 'Aishbagh',
+      BNZ: 'Badshahnagar',
+      CNB: 'Kanpur Central',
+      PRYJ: 'Prayagraj Jn',
+      BSB: 'Varanasi Jn',
+      GKP: 'Gorakhpur Jn',
       NDLS: 'New Delhi',
+      DLI: 'Old Delhi',
+      ANVT: 'Anand Vihar Trm',
       CSMT: 'Mumbai CSMT',
       LTT: 'Mumbai LTT',
+      MMCT: 'Mumbai Central',
+      BDTS: 'Bandra Terminus',
+      PNBE: 'Patna Jn',
+      HWH: 'Howrah Jn',
+      SDAH: 'Sealdah',
+      JP: 'Jaipur Jn',
+      ADI: 'Ahmedabad Jn',
+      PUNE: 'Pune Jn',
+      MAS: 'MGR Chennai Central',
+      SBC: 'KSR Bengaluru',
+      SC: 'Secunderabad Jn',
+      BPL: 'Bhopal Jn',
+      AGC: 'Agra Cantt',
+      KOTA: 'Kota Jn',
+      ASR: 'Amritsar Jn',
+      CDG: 'Chandigarh',
+      NGP: 'Nagpur Jn',
     };
 
-    // Verified schedules from ConfirmTkt / RailYatri / EaseMyTrip / Goibibo
-    // Base fares are illustrative demo values used strictly to demonstrate the exact IRCTC Tatkal Charge formula.
-    const TRAINS = [
-      {
-        number: '12003',
-        name: 'Swaran Shatabdi Exp',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'LJN', toCode: 'NDLS',
-        dep: '15:30', arr: '22:25', durMin: 415, durLabel: '6h 55m',
-        runs: 'Daily',
-        classes: { CC: 1420, EC: 2175 },
-        tag: 'Fastest Day Train',
-      },
-      {
-        number: '12391',
-        name: 'Shramjeevi Exp',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'LKO', toCode: 'NDLS',
-        dep: '20:05', arr: '04:40', durMin: 515, durLabel: '8h 35m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855, SL: 325 },
-      },
-      {
-        number: '12565',
-        name: 'Bihar S Kranti',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'BNZ', toCode: 'NDLS',
-        dep: '20:16', arr: '05:05', durMin: 529, durLabel: '8h 49m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855, SL: 325 },
-      },
-      {
-        number: '12555',
-        name: 'Gorakhdham SF Exp',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'LKO', toCode: 'NDLS',
-        dep: '21:30', arr: '05:15', durMin: 465, durLabel: '7h 45m',
-        runs: 'Daily',
-        classes: { '2A': 1270, '3A': 915, SL: 345 },
-        tag: 'High Demand',
-      },
-      {
-        number: '12229',
-        name: 'Lucknow Mail',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'LKO', toCode: 'NDLS',
-        dep: '22:00', arr: '07:00', durMin: 540, durLabel: '9h 00m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855, SL: 320 },
-        tag: 'Popular Overnight',
-      },
-      {
-        number: '12429',
-        name: 'LKO NDLS AC SF Exp',
-        from: 'LKO', to: 'NDLS',
-        fromCode: 'LKO', toCode: 'NDLS',
-        dep: '23:30', arr: '07:30', durMin: 480, durLabel: '8h 00m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855 },
-        tag: 'All-AC Express',
-      },
-      // Return NDLS -> LKO (illustrative reverse pairs)
-      {
-        number: '12004',
-        name: 'Swaran Shatabdi Exp',
-        from: 'NDLS', to: 'LKO',
-        fromCode: 'NDLS', toCode: 'LJN',
-        dep: '06:10', arr: '12:55', durMin: 405, durLabel: '6h 45m',
-        runs: 'Daily',
-        classes: { CC: 1420, EC: 2175 },
-        tag: 'Fastest Return',
-      },
-      {
-        number: '12230',
-        name: 'Lucknow Mail',
-        from: 'NDLS', to: 'LKO',
-        fromCode: 'NDLS', toCode: 'LKO',
-        dep: '22:00', arr: '06:55', durMin: 535, durLabel: '8h 55m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855, SL: 320 },
-        tag: 'Popular Overnight',
-      },
-      {
-        number: '12430',
-        name: 'NDLS LKO AC SF Exp',
-        from: 'NDLS', to: 'LKO',
-        fromCode: 'NDLS', toCode: 'LKO',
-        dep: '23:25', arr: '07:25', durMin: 480, durLabel: '8h 00m',
-        runs: 'Daily',
-        classes: { '2A': 1190, '3A': 855 },
-      },
-      // Lucknow -> Mumbai
-      {
-        number: '12533',
-        name: 'Pushpak SF Express',
-        from: 'LKO', to: 'CSMT',
-        fromCode: 'ASH', toCode: 'CSMT',
-        dep: '21:25', arr: '21:20+1', durMin: 1435, durLabel: '23h 55m',
-        runs: 'Daily',
-        classes: { '2A': 2445, '3A': 1725, SL: 680 },
-        tag: 'Top Choice',
-      },
-      {
-        number: '12108',
-        name: 'STP LTT SF Express',
-        from: 'LKO', to: 'LTT',
-        fromCode: 'ASH', toCode: 'LTT',
-        dep: '22:35', arr: '21:50+1', durMin: 1395, durLabel: '23h 15m',
-        runs: 'Tue / Thu / Sun',
-        classes: { '2A': 2420, '3A': 1710, SL: 670 },
-        tag: 'Fastest to Mumbai',
-      },
-      {
-        number: '22537',
-        name: 'Kushinagar SF Exp',
-        from: 'LKO', to: 'LTT',
-        fromCode: 'ASH', toCode: 'LTT',
-        dep: '23:30', arr: '00:20+2', durMin: 1490, durLabel: '24h 50m',
-        runs: 'Daily',
-        classes: { '2A': 2420, '3A': 1710, SL: 670 },
-      },
-      // Mumbai -> Lucknow (return)
-      {
-        number: '12534',
-        name: 'Pushpak SF Express',
-        from: 'CSMT', to: 'LKO',
-        fromCode: 'CSMT', toCode: 'ASH',
-        dep: '08:25', arr: '08:15+1', durMin: 1430, durLabel: '23h 50m',
-        runs: 'Daily',
-        classes: { '2A': 2445, '3A': 1725, SL: 680 },
-      },
-      {
-        number: '12107',
-        name: 'LTT STP SF Express',
-        from: 'LTT', to: 'LKO',
-        fromCode: 'LTT', toCode: 'ASH',
-        dep: '16:25', arr: '15:25+1', durMin: 1380, durLabel: '23h 00m',
-        runs: 'Mon / Wed / Sat',
-        classes: { '2A': 2420, '3A': 1710, SL: 670 },
-      },
+    const DEFAULT_TRAINS = [
+      // Lucknow <-> New Delhi
+      { number: '12003', name: 'Swaran Shatabdi Exp', from: 'LKO', to: 'NDLS', fromCode: 'LJN', toCode: 'NDLS', dep: '15:30', arr: '22:25', durMin: 415, durLabel: '6h 55m', runs: 'Daily', classes: { CC: 1420, EC: 2175 }, tag: 'Fastest Day Train' },
+      { number: '12391', name: 'Shramjeevi Exp', from: 'LKO', to: 'NDLS', fromCode: 'LKO', toCode: 'NDLS', dep: '20:05', arr: '04:40', durMin: 515, durLabel: '8h 35m', runs: 'Daily', classes: { '2A': 1190, '3A': 855, SL: 325 } },
+      { number: '12565', name: 'Bihar S Kranti', from: 'LKO', to: 'NDLS', fromCode: 'BNZ', toCode: 'NDLS', dep: '20:16', arr: '05:05', durMin: 529, durLabel: '8h 49m', runs: 'Daily', classes: { '2A': 1190, '3A': 855, SL: 325 } },
+      { number: '12555', name: 'Gorakhdham SF Exp', from: 'LKO', to: 'NDLS', fromCode: 'LKO', toCode: 'NDLS', dep: '21:30', arr: '05:15', durMin: 465, durLabel: '7h 45m', runs: 'Daily', classes: { '2A': 1270, '3A': 915, SL: 345 }, tag: 'High Demand' },
+      { number: '12229', name: 'Lucknow Mail', from: 'LKO', to: 'NDLS', fromCode: 'LKO', toCode: 'NDLS', dep: '22:00', arr: '07:00', durMin: 540, durLabel: '9h 00m', runs: 'Daily', classes: { '2A': 1190, '3A': 855, SL: 320 }, tag: 'Popular Overnight' },
+      { number: '12429', name: 'LKO NDLS AC SF Exp', from: 'LKO', to: 'NDLS', fromCode: 'LKO', toCode: 'NDLS', dep: '23:30', arr: '07:30', durMin: 480, durLabel: '8h 00m', runs: 'Daily', classes: { '2A': 1190, '3A': 855 }, tag: 'All-AC Express' },
+      { number: '12004', name: 'Swaran Shatabdi Exp', from: 'NDLS', to: 'LKO', fromCode: 'NDLS', toCode: 'LJN', dep: '06:10', arr: '12:55', durMin: 405, durLabel: '6h 45m', runs: 'Daily', classes: { CC: 1420, EC: 2175 }, tag: 'Fastest Return' },
+      { number: '12230', name: 'Lucknow Mail', from: 'NDLS', to: 'LKO', fromCode: 'NDLS', toCode: 'LKO', dep: '22:00', arr: '06:55', durMin: 535, durLabel: '8h 55m', runs: 'Daily', classes: { '2A': 1190, '3A': 855, SL: 320 }, tag: 'Popular Overnight' },
+      { number: '12430', name: 'NDLS LKO AC SF Exp', from: 'NDLS', to: 'LKO', fromCode: 'NDLS', toCode: 'LKO', dep: '23:25', arr: '07:25', durMin: 480, durLabel: '8h 00m', runs: 'Daily', classes: { '2A': 1190, '3A': 855 } },
+      // Lucknow <-> Mumbai
+      { number: '12533', name: 'Pushpak SF Express', from: 'LKO', to: 'CSMT', fromCode: 'ASH', toCode: 'CSMT', dep: '21:25', arr: '21:20+1', durMin: 1435, durLabel: '23h 55m', runs: 'Daily', classes: { '2A': 2445, '3A': 1725, SL: 680 }, tag: 'Top Choice' },
+      { number: '12108', name: 'STP LTT SF Express', from: 'LKO', to: 'LTT', fromCode: 'ASH', toCode: 'LTT', dep: '22:35', arr: '21:50+1', durMin: 1395, durLabel: '23h 15m', runs: 'Tue / Thu / Sun', classes: { '2A': 2420, '3A': 1710, SL: 670 }, tag: 'Fastest to Mumbai' },
+      { number: '22537', name: 'Kushinagar SF Exp', from: 'LKO', to: 'LTT', fromCode: 'ASH', toCode: 'LTT', dep: '23:30', arr: '00:20+2', durMin: 1490, durLabel: '24h 50m', runs: 'Daily', classes: { '2A': 2420, '3A': 1710, SL: 670 } },
+      { number: '12534', name: 'Pushpak SF Express', from: 'CSMT', to: 'LKO', fromCode: 'CSMT', toCode: 'ASH', dep: '08:25', arr: '08:15+1', durMin: 1430, durLabel: '23h 50m', runs: 'Daily', classes: { '2A': 2445, '3A': 1725, SL: 680 } },
+      { number: '12107', name: 'LTT STP SF Express', from: 'LTT', to: 'LKO', fromCode: 'LTT', toCode: 'ASH', dep: '16:25', arr: '15:25+1', durMin: 1380, durLabel: '23h 00m', runs: 'Mon / Wed / Sat', classes: { '2A': 2420, '3A': 1710, SL: 670 } },
+      // More pan-India sample routes
+      { number: '12952', name: 'Mumbai Rajdhani Exp', from: 'NDLS', to: 'MMCT', fromCode: 'NDLS', toCode: 'MMCT', dep: '16:55', arr: '08:35+1', durMin: 940, durLabel: '15h 40m', runs: 'Daily', classes: { '1A': 4780, '2A': 2910, '3A': 2090 }, tag: 'Flagship' },
+      { number: '12951', name: 'Tejas Rajdhani Exp', from: 'MMCT', to: 'NDLS', fromCode: 'MMCT', toCode: 'NDLS', dep: '17:00', arr: '08:32+1', durMin: 932, durLabel: '15h 32m', runs: 'Daily', classes: { '1A': 4780, '2A': 2910, '3A': 2090 }, tag: 'Flagship' },
+      { number: '12302', name: 'Howrah Rajdhani Exp', from: 'NDLS', to: 'HWH', fromCode: 'NDLS', toCode: 'HWH', dep: '16:50', arr: '09:55+1', durMin: 1025, durLabel: '17h 05m', runs: 'Except Fri', classes: { '1A': 5010, '2A': 3060, '3A': 2190 } },
+      { number: '12309', name: 'RJPB Tejas Rajdhani', from: 'PNBE', to: 'NDLS', fromCode: 'PNBE', toCode: 'NDLS', dep: '19:10', arr: '07:40+1', durMin: 750, durLabel: '12h 30m', runs: 'Daily', classes: { '1A': 4150, '2A': 2520, '3A': 1810 } },
+      { number: '12007', name: 'Mysuru Shatabdi Exp', from: 'MAS', to: 'SBC', fromCode: 'MAS', toCode: 'SBC', dep: '06:00', arr: '10:45', durMin: 285, durLabel: '4h 45m', runs: 'Except Wed', classes: { CC: 990, EC: 1890 }, tag: 'Fastest' },
+      { number: '12657', name: 'Bengaluru Mail', from: 'MAS', to: 'SBC', fromCode: 'MAS', toCode: 'SBC', dep: '22:50', arr: '04:30+1', durMin: 340, durLabel: '5h 40m', runs: 'Daily', classes: { '2A': 980, '3A': 695, SL: 270 } },
+      { number: '12015', name: 'Ajmer Shatabdi Exp', from: 'NDLS', to: 'JP', fromCode: 'NDLS', toCode: 'JP', dep: '06:10', arr: '10:40', durMin: 270, durLabel: '4h 30m', runs: 'Daily', classes: { CC: 890, EC: 1710 } },
+      { number: '12957', name: 'Swarna Jayanti Rajdhani', from: 'ADI', to: 'NDLS', fromCode: 'ADI', toCode: 'NDLS', dep: '19:05', arr: '07:30+1', durMin: 745, durLabel: '12h 25m', runs: 'Daily', classes: { '1A': 3980, '2A': 2390, '3A': 1720 } },
     ];
 
     // =========================================================================
     // 2. STATE & STORAGE HELPERS
     // =========================================================================
     const STORAGE_KEYS = {
+      stations: 'railblitz_stations_v2',
+      trains: 'railblitz_trains_v2',
       master: 'railblitz_master_v1',
       bookings: 'railblitz_bookings_v1',
+      apiUrl: 'railblitz_api_url_v2',
     };
 
     function safeLoad(key, fallback) {
@@ -716,9 +822,7 @@
     function safeSave(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // ignore storage errors in restricted contexts
-      }
+      } catch (e) {}
     }
 
     function getTomorrowIso() {
@@ -729,6 +833,9 @@
 
     const state = {
       activeTab: 'search',
+      stations: safeLoad(STORAGE_KEYS.stations, { ...DEFAULT_STATIONS }),
+      trains: safeLoad(STORAGE_KEYS.trains, DEFAULT_TRAINS.map((t) => ({ ...t, classes: { ...t.classes } }))),
+      apiUrl: safeLoad(STORAGE_KEYS.apiUrl, ''),
       search: {
         from: 'LKO',
         to: 'NDLS',
@@ -736,6 +843,9 @@
         quota: 'TQ',
         classFilter: 'ALL',
         sort: 'dep',
+        query: '',
+        timeSlot: 'ALL',
+        showAll: false,
       },
       availabilitySeed: 1,
       masterList: safeLoad(STORAGE_KEYS.master, []),
@@ -744,21 +854,51 @@
       activeTicketPnr: null,
       calc: { cls: '3A', baseFare: 855 },
       chartInstance: null,
+      manageFilter: '',
     };
 
     // =========================================================================
-    // 3. CORE CALCULATIONS & UTILITIES
+    // 3. CORE UTILITIES
     // =========================================================================
-    function calcTatkalCharge(cls, baseFare) {
+    function extractStationCode(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      const upper = s.toUpperCase();
+      if (state.stations[upper]) return upper;
+      const match = s.match(/\(([A-Za-z0-9]+)\)$/);
+      if (match) return match[1].toUpperCase();
+      const byName = Object.entries(state.stations).find(([code, name]) =>
+        name.toUpperCase() === upper || `${name} (${code})`.toUpperCase() === upper
+      );
+      if (byName) return byName[0];
+      return upper.split(/\s+/)[0].slice(0, 6);
+    }
+
+    function stationLabel(code) {
+      return state.stations[code] ? `${state.stations[code]} (${code})` : code;
+    }
+
+    function parseDurationMins(dep, arr) {
+      const [dh, dm] = String(dep || '00:00').split(':').map(Number);
+      const [ah, am] = String(arr || '00:00').replace(/\+\d+/, '').split(':').map(Number);
+      let diff = (ah * 60 + am) - (dh * 60 + dm);
+      if (diff <= 0) diff += 24 * 60;
+      if (String(arr).includes('+2')) diff += 24 * 60;
+      return diff;
+    }
+
+    function calcTatkalCharge(cls, baseFare, quota = 'TQ') {
       const rule = TATKAL_RULES[cls] || TATKAL_RULES['3A'];
+      if (quota === 'GN') {
+        return { raw: 0, charge: 0, rule, wasMin: false, wasMax: false };
+      }
       const raw = Math.round(baseFare * rule.pct);
       const clamped = Math.max(rule.min, Math.min(rule.max, raw));
       return { raw, charge: clamped, rule, wasMin: raw < rule.min, wasMax: raw > rule.max };
     }
 
-    function getDynamicPremium(cls, baseFare, quota) {
-      if (quota !== 'PT') return 0;
-      return Math.round(baseFare * 0.25); // Illustrative dynamic PT surge
+    function getDynamicPremium(baseFare, quota) {
+      return quota === 'PT' ? Math.round(baseFare * 0.25) : 0;
     }
 
     function getSimulatedAvailability(trainNo, cls, quota, seed) {
@@ -771,6 +911,10 @@
         const seats = 4 + (hash % 24);
         return { code: 'AVAILABLE', label: `AVL ${seats}`, tone: 'emerald', seats, bookable: true };
       }
+      if (quota === 'GN') {
+        const seats = 12 + (hash % 85);
+        return { code: 'AVAILABLE', label: `AVL ${seats}`, tone: 'emerald', seats, bookable: true };
+      }
       if (mod <= 5) {
         const seats = 3 + (hash % 42);
         return { code: 'AVAILABLE', label: `AVL ${seats}`, tone: 'emerald', seats, bookable: true };
@@ -780,6 +924,16 @@
         return { code: 'TQWL', label: `TQWL ${wl}`, tone: 'amber', seats: wl, bookable: true };
       }
       return { code: 'REGRET', label: 'REGRET', tone: 'rose', seats: 0, bookable: false };
+    }
+
+    function matchesTimeSlot(dep, slot) {
+      if (slot === 'ALL') return true;
+      const h = Number(String(dep).split(':')[0]);
+      if (slot === 'MORNING') return h >= 4 && h < 12;
+      if (slot === 'AFTERNOON') return h >= 12 && h < 18;
+      if (slot === 'EVENING') return h >= 18 && h < 22;
+      if (slot === 'NIGHT') return h >= 22 || h < 4;
+      return true;
     }
 
     function formatINR(num) {
@@ -815,11 +969,17 @@
     }
 
     function assignCoachBerth(cls, idx, pref) {
-      const coachMap = { '2A': 'A1', '3A': 'B3', '3E': 'M2', CC: 'C4', EC: 'E1', SL: 'S5', '2S': 'D2' };
+      const coachMap = { '1A': 'H1', '2A': 'A1', '3A': 'B3', '3E': 'M2', CC: 'C4', EC: 'E1', SL: 'S5', '2S': 'D2' };
       const coach = coachMap[cls] || 'B1';
       const seat = 12 + idx * 3;
-      const berthShort = pref && pref !== 'No Preference' ? pref.toUpperCase() : (cls === 'CC' || cls === 'EC' ? 'WS' : ['LB', 'MB', 'UB', 'SL'][idx % 4]);
+      const berthShort = pref && pref !== 'No Preference' ? pref.toUpperCase() : (cls === 'CC' || cls === 'EC' || cls === '2S' ? 'WS' : ['LB', 'MB', 'UB', 'SL'][idx % 4]);
       return `${coach}/${seat} (${berthShort})`;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
     }
 
     function showToast(message, type = 'info') {
@@ -839,12 +999,6 @@
         el.style.transition = 'opacity 0.25s ease';
         setTimeout(() => el.remove(), 260);
       }, 3400);
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
     }
 
     function copyText(text, label = 'Copied!') {
@@ -871,6 +1025,14 @@
       ta.remove();
     }
 
+    function renderStationDatalist() {
+      const dl = document.getElementById('stationDatalist');
+      dl.innerHTML = Object.entries(state.stations)
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .map(([code, name]) => `<option value="${escapeHtml(name)} (${code})"></option>`)
+        .join('');
+    }
+
     // =========================================================================
     // 4. LIVE IST CLOCK & COUNTDOWNS
     // =========================================================================
@@ -884,9 +1046,7 @@
       const hh = Number(parts.find((p) => p.type === 'hour').value);
       const mm = Number(parts.find((p) => p.type === 'minute').value);
       const ss = Number(parts.find((p) => p.type === 'second').value);
-      const istStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-      document.getElementById('liveIstClock').textContent = istStr;
-
+      document.getElementById('liveIstClock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
       const secNow = hh * 3600 + mm * 60 + ss;
       updateWindowCountdown('ac', secNow, 10 * 3600);
       updateWindowCountdown('nonAc', secNow, 11 * 3600);
@@ -896,18 +1056,13 @@
       const cdEl = document.getElementById(prefix === 'ac' ? 'acCountdown' : 'nonAcCountdown');
       const stEl = document.getElementById(prefix === 'ac' ? 'acWindowStatus' : 'nonAcWindowStatus');
       const diff = targetSec - secNow;
-      const agentFreeEnd = targetSec + 1800; // 30 minutes after opening
-
-      if (secNow >= targetSec && secNow < agentFreeEnd) {
-        const rem = agentFreeEnd - secNow;
-        cdEl.textContent = `LIVE • ${formatSec(rem)}`;
+      if (secNow >= targetSec && secNow < targetSec + 1800) {
+        cdEl.textContent = `LIVE • ${formatSec(targetSec + 1800 - secNow)}`;
         cdEl.className = 'text-base sm:text-lg font-extrabold tabular-nums mt-1 text-emerald-300';
         stEl.textContent = 'Agent-Free Window Active!';
         return;
       }
-
-      const remaining = diff > 0 ? diff : (86400 + diff);
-      cdEl.textContent = formatSec(remaining);
+      cdEl.textContent = formatSec(diff > 0 ? diff : (86400 + diff));
       cdEl.className = 'text-lg sm:text-xl font-extrabold tabular-nums mt-1 text-white';
       stEl.textContent = diff > 0 ? 'Opens today (for tomorrow)' : 'Next opens tomorrow';
     }
@@ -930,26 +1085,27 @@
 
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         const active = btn.dataset.tab === tab;
-        btn.className = `nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
+        btn.className = `nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
           active ? 'bg-white text-rail-900 shadow-sm font-semibold' : 'text-blue-100 hover:bg-white/10'
         }`;
       });
       document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
         const active = btn.dataset.tab === tab;
-        btn.className = `nav-tab-mobile text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center ${btn.dataset.tab === 'master' || btn.dataset.tab === 'bookings' ? 'justify-between' : 'gap-2'} ${
+        const hasCount = btn.dataset.tab === 'master' || btn.dataset.tab === 'bookings' || btn.dataset.tab === 'data';
+        btn.className = `nav-tab-mobile text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center ${hasCount ? 'justify-between' : 'gap-2'} ${
           active ? 'bg-white text-rail-900 font-semibold' : 'text-blue-100 hover:bg-white/10'
         }`;
       });
       document.getElementById('mobileNav').classList.add('hidden');
 
       if (tab === 'calculator') {
-        renderCalculator();
-        renderWindowChecker();
-        renderTatkalChart();
+        renderCalculator(); renderWindowChecker(); renderTatkalChart();
       } else if (tab === 'master') {
         renderMasterList();
       } else if (tab === 'bookings') {
         renderBookings();
+      } else if (tab === 'data') {
+        renderManageData();
       } else {
         renderTrains();
       }
@@ -959,14 +1115,20 @@
     function updateNavCounts() {
       const m = state.masterList.length;
       const b = state.bookings.length;
-      ['navMasterCount', 'mobileMasterCount'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(m);
-      });
-      ['navBookingCount', 'mobileBookingCount'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(b);
-      });
+      const t = state.trains.length;
+      [['navMasterCount', m], ['mobileMasterCount', m], ['navBookingCount', b], ['mobileBookingCount', b], ['navTrainCount', t], ['mobileTrainCount', t]]
+        .forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        });
+      document.getElementById('dataModeLabel').textContent = state.apiUrl ? 'Connected REST API' : 'Local Editable Store';
+      const badge = document.getElementById('apiStatusBadge');
+      if (badge) {
+        badge.textContent = state.apiUrl ? `API: ${state.apiUrl}` : 'Using Local Store';
+        badge.className = `text-[11px] font-bold px-2.5 py-1 rounded-full self-start sm:self-auto ${
+          state.apiUrl ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'
+        }`;
+      }
     }
 
     // =========================================================================
@@ -981,60 +1143,97 @@
       });
     }
 
+    function syncSearchInputs() {
+      document.getElementById('fromInput').value = stationLabel(state.search.from);
+      document.getElementById('toInput').value = stationLabel(state.search.to);
+      document.getElementById('journeyDate').value = state.search.date;
+      document.getElementById('quotaSelect').value = state.search.quota;
+      document.getElementById('sortTrainsSelect').value = state.search.sort;
+      document.getElementById('trainQueryInput').value = state.search.query;
+      document.getElementById('timeSlotFilter').value = state.search.timeSlot;
+      document.getElementById('showAllToggle').checked = state.search.showAll;
+    }
+
     function renderTrains() {
       const container = document.getElementById('trainResults');
-      const { from, to, date, quota, classFilter, sort } = state.search;
+      const { from, to, date, quota, classFilter, sort, query, timeSlot, showAll } = state.search;
       renderClassFilters();
 
-      if (from === to) {
+      if (!showAll && from && to && from === to) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
             <div class="text-slate-800 font-bold">Origin and destination cannot be the same.</div>
-            <p class="text-xs text-slate-500 mt-1">Select a different To Station or tap a popular route chip above.</p>
+            <p class="text-xs text-slate-500 mt-1">Enter a different station, pick a popular route, or enable "Show All Trains".</p>
           </div>`;
         return;
       }
 
-      let matches = TRAINS.filter((t) => t.from === from && t.to === to);
-      if (classFilter !== 'ALL') {
-        matches = matches.filter((t) => t.classes[classFilter] !== undefined);
-      }
+      const q = query.trim().toLowerCase();
+      let matches = state.trains.filter((t) => {
+        if (!showAll && q !== 'all') {
+          if (from && t.from !== from && t.fromCode !== from) return false;
+          if (to && t.to !== to && t.toCode !== to) return false;
+        }
+        if (q && q !== 'all') {
+          const hay = `${t.number} ${t.name} ${t.from} ${t.to} ${t.fromCode} ${t.toCode} ${state.stations[t.from] || ''} ${state.stations[t.to] || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (classFilter !== 'ALL' && t.classes[classFilter] === undefined) return false;
+        if (!matchesTimeSlot(t.dep, timeSlot)) return false;
+        return true;
+      });
 
-      // Sorting
       matches.sort((a, b) => {
-        if (sort === 'dur') return a.durMin - b.durMin;
+        if (sort === 'dur') return (a.durMin || 0) - (b.durMin || 0);
+        if (sort === 'arr') return a.arr.localeCompare(b.arr);
+        if (sort === 'name') return a.name.localeCompare(b.name);
         if (sort === 'fare') {
-          const minFare = (t) => Math.min(...Object.entries(t.classes).map(([c, bf]) => bf + calcTatkalCharge(c, bf).charge + getDynamicPremium(c, bf, quota)));
+          const minFare = (t) => {
+            const entries = Object.entries(t.classes);
+            if (!entries.length) return 999999;
+            return Math.min(...entries.map(([c, bf]) => bf + calcTatkalCharge(c, bf, quota).charge + getDynamicPremium(bf, quota)));
+          };
           return minFare(a) - minFare(b);
         }
         return a.dep.localeCompare(b.dep);
       });
 
-      document.getElementById('resultsTitle').textContent = `${STATIONS[from]} → ${STATIONS[to]} (${matches.length} ${matches.length === 1 ? 'Train' : 'Trains'})`;
-      document.getElementById('resultsSubtitle').textContent = `${formatDateHuman(date)} • ${quota === 'TQ' ? 'Tatkal Quota (Fixed fee)' : 'Premium Tatkal (Dynamic fare, confirmed only)'}`;
+      const routeHeading = (showAll || q === 'all')
+        ? `All Trains in Store (${matches.length})`
+        : `${state.stations[from] || from} → ${state.stations[to] || to} (${matches.length} ${matches.length === 1 ? 'Train' : 'Trains'})`;
+      document.getElementById('resultsTitle').textContent = routeHeading;
+      const quotaDesc = quota === 'TQ' ? 'Tatkal Quota (Fixed fee)' : quota === 'PT' ? 'Premium Tatkal (Dynamic fare, confirmed only)' : 'General Quota (Base fare only)';
+      document.getElementById('resultsSubtitle').textContent = `${formatDateHuman(date)} • ${quotaDesc}`;
 
       if (!matches.length) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-            <div class="text-slate-800 font-bold">No trains matched this corridor &amp; class filter.</div>
-            <p class="text-xs text-slate-500">Try selecting "All" classes or switch to a popular corridor like LKO → NDLS or LKO → CSMT.</p>
-            <button id="resetSearchBtn" class="mt-2 px-4 py-2 rounded-xl bg-rail-900 text-white text-xs font-semibold hover:bg-rail-800">Reset to LKO → NDLS</button>
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+            <div class="text-slate-900 font-bold text-base">No trains found for ${escapeHtml(from || 'ANY')} → ${escapeHtml(to || 'ANY')}</div>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Add a custom train for this route directly in <strong>Manage Data</strong>, connect a live backend API, or toggle <strong>Show All Trains</strong>.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button id="addForRouteBtn" class="px-4 py-2 rounded-xl bg-rail-900 text-white text-xs font-semibold hover:bg-rail-800">+ Add Train for ${escapeHtml(from)} → ${escapeHtml(to)}</button>
+              <button id="showAllFromEmptyBtn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">Show All Trains</button>
+            </div>
           </div>`;
-        const resetBtn = document.getElementById('resetSearchBtn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            state.search.from = 'LKO'; state.search.to = 'NDLS'; state.search.classFilter = 'ALL';
-            syncSearchInputs(); renderTrains();
-          });
-        }
+        document.getElementById('addForRouteBtn').addEventListener('click', () => {
+          setTab('data');
+          document.getElementById('tFrom').value = from || '';
+          document.getElementById('tTo').value = to || '';
+          document.getElementById('tNumber').focus();
+        });
+        document.getElementById('showAllFromEmptyBtn').addEventListener('click', () => {
+          state.search.showAll = true;
+          syncSearchInputs();
+          renderTrains();
+        });
         return;
       }
 
       container.innerHTML = matches.map((t) => {
         const classEntries = Object.entries(t.classes).filter(([cls]) => classFilter === 'ALL' || cls === classFilter);
         const classCards = classEntries.map(([cls, baseFare]) => {
-          const { charge, rule } = calcTatkalCharge(cls, baseFare);
-          const ptSurge = getDynamicPremium(cls, baseFare, quota);
+          const { charge, rule } = calcTatkalCharge(cls, baseFare, quota);
+          const ptSurge = getDynamicPremium(baseFare, quota);
           const totalFare = baseFare + charge + ptSurge;
           const avail = getSimulatedAvailability(t.number, cls, quota, state.availabilitySeed);
           const toneClasses = {
@@ -1053,26 +1252,18 @@
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="font-extrabold text-sm text-slate-900">${cls}</div>
-                  <div class="text-[11px] text-slate-500">${rule.openTime}</div>
+                  <div class="text-[11px] text-slate-500">${quota === 'GN' ? 'Advance 60d' : rule.openTime}</div>
                 </div>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClasses}">${avail.label}</span>
               </div>
               <div class="flex items-end justify-between gap-2 pt-1">
                 <div>
                   <div class="font-extrabold text-sm text-slate-900 tabular-nums">${formatINR(totalFare)}</div>
-                  <div class="text-[10px] text-slate-500">Base ${formatINR(baseFare)} + TQ ${formatINR(charge)}${ptSurge ? ` + PT ${formatINR(ptSurge)}` : ''}</div>
+                  <div class="text-[10px] text-slate-500">Base ${formatINR(baseFare)}${charge ? ` + TQ ${formatINR(charge)}` : ''}${ptSurge ? ` + PT ${formatINR(ptSurge)}` : ''}</div>
                 </div>
-                <button
-                  data-book-train="${t.number}"
-                  data-book-cls="${cls}"
-                  ${!avail.bookable ? 'disabled' : ''}
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 ${
-                    avail.bookable
-                      ? 'bg-rail-900 hover:bg-rail-800 text-white cursor-pointer'
-                      : 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                  }">
-                  ${avail.bookable ? 'Book' : 'Full'}
-                </button>
+                <button data-book-train="${t.number}" data-book-cls="${cls}" ${!avail.bookable ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 ${
+                  avail.bookable ? 'bg-rail-900 hover:bg-rail-800 text-white cursor-pointer' : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                }">${avail.bookable ? 'Book' : 'Full'}</button>
               </div>
             </div>`;
         }).join('');
@@ -1083,27 +1274,27 @@
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-rail-100 text-rail-900 tabular-nums">${t.number}</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-rail-100 text-rail-900 tabular-nums">${escapeHtml(t.number)}</span>
                     <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(t.name)}</h3>
                     ${t.tag ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-saffron-100 text-amber-900">${escapeHtml(t.tag)}</span>` : ''}
                   </div>
-                  <div class="text-xs text-slate-500 mt-1">Runs: ${escapeHtml(t.runs)}</div>
+                  <div class="text-xs text-slate-500 mt-1">Runs: ${escapeHtml(t.runs)} • ${escapeHtml(t.from)} → ${escapeHtml(t.to)}</div>
                 </div>
                 <div class="flex items-center gap-4 shrink-0">
                   <div class="text-left md:text-right">
-                    <div class="text-lg font-extrabold text-slate-900 tabular-nums">${t.dep}</div>
-                    <div class="text-xs font-semibold text-slate-500">${t.fromCode}</div>
+                    <div class="text-lg font-extrabold text-slate-900 tabular-nums">${escapeHtml(t.dep)}</div>
+                    <div class="text-xs font-semibold text-slate-500">${escapeHtml(t.fromCode || t.from)}</div>
                   </div>
                   <div class="flex flex-col items-center px-2">
-                    <div class="text-[11px] font-semibold text-slate-500 tabular-nums">${t.durLabel}</div>
+                    <div class="text-[11px] font-semibold text-slate-500 tabular-nums">${escapeHtml(t.durLabel)}</div>
                     <div class="w-16 sm:w-24 h-px bg-slate-300 relative my-1">
                       <span class="absolute -top-1 left-0 w-2 h-2 rounded-full bg-rail-900"></span>
                       <span class="absolute -top-1 right-0 w-2 h-2 rounded-full bg-saffron-500"></span>
                     </div>
                   </div>
                   <div>
-                    <div class="text-lg font-extrabold text-slate-900 tabular-nums">${t.arr}</div>
-                    <div class="text-xs font-semibold text-slate-500">${t.toCode}</div>
+                    <div class="text-lg font-extrabold text-slate-900 tabular-nums">${escapeHtml(t.arr)}</div>
+                    <div class="text-xs font-semibold text-slate-500">${escapeHtml(t.toCode || t.to)}</div>
                   </div>
                 </div>
               </div>
@@ -1118,89 +1309,173 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function syncSearchInputs() {
-      document.getElementById('fromStation').value = state.search.from;
-      document.getElementById('toStation').value = state.search.to;
-      document.getElementById('journeyDate').value = state.search.date;
-      document.getElementById('quotaSelect').value = state.search.quota;
-      document.getElementById('sortTrainsSelect').value = state.search.sort;
+    // =========================================================================
+    // 7. MANAGE DATA (CRUD STATIONS/TRAINS, JSON IMPORT/EXPORT, API FETCH)
+    // =========================================================================
+    function renderManageData() {
+      document.getElementById('apiUrlInput').value = state.apiUrl || '';
+      document.getElementById('stationCountLabel').textContent = String(Object.keys(state.stations).length);
+      document.getElementById('stationChipList').innerHTML = Object.entries(state.stations)
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([code, name]) => `
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            <strong>${escapeHtml(code)}</strong> ${escapeHtml(name)}
+            <button type="button" data-del-station="${escapeHtml(code)}" class="text-slate-400 hover:text-rose-600 ml-0.5" title="Remove station">×</button>
+          </span>`).join('');
+      document.querySelectorAll('[data-del-station]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          delete state.stations[btn.dataset.delStation];
+          safeSave(STORAGE_KEYS.stations, state.stations);
+          renderStationDatalist();
+          renderManageData();
+          showToast(`Removed station ${btn.dataset.delStation}.`, 'info');
+        });
+      });
+
+      const f = state.manageFilter.trim().toLowerCase();
+      const rows = state.trains.filter((t) => !f || `${t.number} ${t.name} ${t.from} ${t.to}`.toLowerCase().includes(f));
+      document.getElementById('manageTrainCount').textContent = String(rows.length);
+      document.getElementById('manageTrainRows').innerHTML = rows.map((t) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5"><span class="font-bold text-rail-900 tabular-nums">${escapeHtml(t.number)}</span> <span class="font-semibold text-slate-800">${escapeHtml(t.name)}</span></td>
+          <td class="px-4 py-2.5 font-semibold text-slate-600">${escapeHtml(t.from)} → ${escapeHtml(t.to)}</td>
+          <td class="px-4 py-2.5 tabular-nums text-slate-600">${escapeHtml(t.dep)} – ${escapeHtml(t.arr)}</td>
+          <td class="px-4 py-2.5 text-xs text-slate-600">${Object.entries(t.classes).map(([c, bf]) => `${c}:₹${bf}`).join(', ')}</td>
+          <td class="px-4 py-2.5 text-right whitespace-nowrap">
+            <button data-edit-train="${escapeHtml(t.number)}" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 mr-1">Edit</button>
+            <button data-del-train="${escapeHtml(t.number)}" class="px-2 py-1 rounded-lg border border-rose-200 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100">Delete</button>
+          </td>
+        </tr>`).join('') || `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No trains match your filter.</td></tr>`;
+
+      document.querySelectorAll('[data-edit-train]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = state.trains.find((x) => x.number === btn.dataset.editTrain);
+          if (!t) return;
+          document.getElementById('editTrainOriginalNo').value = t.number;
+          document.getElementById('tNumber').value = t.number;
+          document.getElementById('tName').value = t.name;
+          document.getElementById('tFrom').value = t.from;
+          document.getElementById('tTo').value = t.to;
+          document.getElementById('tDep').value = t.dep.slice(0, 5);
+          document.getElementById('tArr').value = t.arr.slice(0, 5);
+          document.getElementById('tDurLabel').value = t.durLabel;
+          document.getElementById('tRuns').value = t.runs;
+          document.getElementById('tTag').value = t.tag || '';
+          ALL_CLASSES.forEach((c) => {
+            document.getElementById(`fc_${c}`).value = t.classes[c] !== undefined ? t.classes[c] : '';
+          });
+          document.getElementById('trainFormTitle').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-rail-600"></i> Edit Train';
+          document.getElementById('saveTrainBtn').textContent = 'Update Train';
+          document.getElementById('cancelTrainEditBtn').classList.remove('hidden');
+          document.getElementById('tNumber').focus();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('[data-del-train]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.trains = state.trains.filter((x) => x.number !== btn.dataset.delTrain);
+          safeSave(STORAGE_KEYS.trains, state.trains);
+          updateNavCounts();
+          renderManageData();
+          showToast(`Deleted train ${btn.dataset.delTrain}.`, 'info');
+        });
+      });
+    }
+
+    function resetTrainForm() {
+      document.getElementById('trainForm').reset();
+      document.getElementById('editTrainOriginalNo').value = '';
+      document.getElementById('trainFormTitle').innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4 text-rail-600"></i> Add / Edit Train';
+      document.getElementById('saveTrainBtn').textContent = 'Save Train';
+      document.getElementById('cancelTrainEditBtn').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function fetchFromRemoteApi(url) {
+      const clean = String(url || '').trim().replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(clean)) {
+        showToast('Enter a valid https:// backend URL.', 'error');
+        return;
+      }
+      try {
+        showToast('Fetching stations & trains from API...', 'info');
+        const [stRes, trRes] = await Promise.all([
+          fetch(`${clean}/api/stations`),
+          fetch(`${clean}/api/trains`),
+        ]);
+        if (!stRes.ok || !trRes.ok) throw new Error('API responded with an error status');
+        const stData = await stRes.json();
+        const trData = await trRes.json();
+        if (stData && typeof stData === 'object' && !Array.isArray(stData)) state.stations = stData;
+        if (Array.isArray(trData)) state.trains = trData;
+        state.apiUrl = clean;
+        safeSave(STORAGE_KEYS.apiUrl, state.apiUrl);
+        safeSave(STORAGE_KEYS.stations, state.stations);
+        safeSave(STORAGE_KEYS.trains, state.trains);
+        renderStationDatalist();
+        updateNavCounts();
+        renderManageData();
+        showToast(`Synced ${state.trains.length} trains from backend API!`, 'success');
+      } catch (err) {
+        showToast('Could not reach that API URL from this browser preview. Verify CORS & HTTPS.', 'error');
+      }
     }
 
     // =========================================================================
-    // 7. FAST TATKAL CHECKOUT MODAL (3-STEP)
+    // 8. FAST TATKAL CHECKOUT MODAL (3-STEP)
     // =========================================================================
     function openBookingModal(trainNo, cls) {
-      const train = TRAINS.find((t) => t.number === trainNo);
+      const train = state.trains.find((t) => t.number === trainNo);
       if (!train) return;
       const baseFare = train.classes[cls];
-      const { charge } = calcTatkalCharge(cls, baseFare);
-      const ptSurge = getDynamicPremium(cls, baseFare, state.search.quota);
+      const { charge } = calcTatkalCharge(cls, baseFare, state.search.quota);
+      const ptSurge = getDynamicPremium(baseFare, state.search.quota);
       const avail = getSimulatedAvailability(train.number, cls, state.search.quota, state.availabilitySeed);
 
       state.modal = {
-        train,
-        cls,
+        train, cls,
         date: state.search.date,
         quota: state.search.quota,
-        baseFare,
-        tatkalCharge: charge,
-        ptSurge,
-        avail,
+        baseFare, tatkalCharge: charge, ptSurge, avail,
         step: 1,
         passengers: [{ id: Date.now(), name: '', age: '', gender: 'M', berth: 'No Preference' }],
-        mobile: '',
-        autoUpgrade: true,
-        confirmOnly: true,
-        captcha: genCaptcha(),
-        captchaInput: '',
-        otpSent: false,
-        otpExpected: '',
-        otpInput: '',
+        mobile: '', autoUpgrade: true, confirmOnly: true,
+        captcha: genCaptcha(), captchaInput: '',
+        otpSent: false, otpExpected: '', otpInput: '',
         paymentMethod: 'UPI',
       };
-
       const el = document.getElementById('bookingModal');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
+      el.classList.remove('hidden'); el.classList.add('flex');
       renderBookingModal();
     }
 
     function closeBookingModal() {
       state.modal = null;
       const el = document.getElementById('bookingModal');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+      el.classList.add('hidden'); el.classList.remove('flex');
     }
 
     function renderBookingModal() {
       const m = state.modal;
       if (!m) return;
-      document.getElementById('bmSubtitle').textContent = `${m.quota === 'TQ' ? 'Tatkal (TQ)' : 'Premium Tatkal (PT)'} • Class ${m.cls}`;
+      const quotaLabel = m.quota === 'TQ' ? 'Tatkal (TQ)' : m.quota === 'PT' ? 'Premium Tatkal (PT)' : 'General (GN)';
+      document.getElementById('bmSubtitle').textContent = `${quotaLabel} • Class ${m.cls}`;
       document.getElementById('bmTitle').textContent = `${m.train.number} ${m.train.name}`;
-      document.getElementById('bmMeta').textContent = `${m.train.fromCode} (${m.train.dep}) → ${m.train.toCode} (${m.train.arr}) • ${formatDateHuman(m.date)} • ${m.avail.label}`;
+      document.getElementById('bmMeta').textContent = `${m.train.fromCode || m.train.from} (${m.train.dep}) → ${m.train.toCode || m.train.to} (${m.train.arr}) • ${formatDateHuman(m.date)} • ${m.avail.label}`;
 
-      // Stepper
-      const steps = [
-        { num: 1, label: 'Passengers' },
-        { num: 2, label: 'Aadhaar OTP & Captcha' },
-        { num: 3, label: 'Pay & Confirm' },
-      ];
+      const steps = [{ num: 1, label: 'Passengers' }, { num: 2, label: 'Aadhaar OTP & Captcha' }, { num: 3, label: 'Pay & Confirm' }];
       document.getElementById('bmStepper').innerHTML = steps.map((s) => {
-        const done = m.step > s.num;
-        const active = m.step === s.num;
-        return `
-          <div class="flex items-center gap-1.5 shrink-0 ${active ? 'text-rail-900' : done ? 'text-emerald-700' : 'text-slate-400'}">
-            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
-              active ? 'bg-rail-900 text-white' : done ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
-            }">${done ? '✓' : s.num}</span>
-            <span>${s.label}</span>
-          </div>
-          ${s.num < 3 ? '<span class="w-5 h-px bg-slate-300 shrink-0"></span>' : ''}`;
+        const done = m.step > s.num; const active = m.step === s.num;
+        return `<div class="flex items-center gap-1.5 shrink-0 ${active ? 'text-rail-900' : done ? 'text-emerald-700' : 'text-slate-400'}">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${active ? 'bg-rail-900 text-white' : done ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">${done ? '✓' : s.num}</span>
+          <span>${s.label}</span>
+        </div>${s.num < 3 ? '<span class="w-5 h-px bg-slate-300 shrink-0"></span>' : ''}`;
       }).join('');
 
       const body = document.getElementById('bmBody');
       const footer = document.getElementById('bmFooter');
-
+      const maxPax = m.quota === 'GN' ? 6 : 4;
       const paxCount = m.passengers.length;
       const farePerPax = m.baseFare + m.tatkalCharge + m.ptSurge;
       const convFee = m.cls === 'SL' || m.cls === '2S' ? 15 : 30;
@@ -1211,171 +1486,94 @@
           ? `<div class="space-y-1.5">
               <div class="text-xs font-semibold text-slate-600">1-Click Autofill from Master List:</div>
               <div class="flex flex-wrap gap-1.5">
-                ${state.masterList.map((mp) => `
-                  <button type="button" data-autofill-id="${mp.id}" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-saffron-100 hover:bg-saffron-400/40 text-amber-900 border border-amber-200 transition-colors">
-                    + ${escapeHtml(mp.name)} (${mp.age}${mp.gender})
-                  </button>`).join('')}
+                ${state.masterList.map((mp) => `<button type="button" data-autofill-id="${mp.id}" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-saffron-100 hover:bg-saffron-400/40 text-amber-900 border border-amber-200">+ ${escapeHtml(mp.name)} (${mp.age}${mp.gender})</button>`).join('')}
               </div>
             </div>`
-          : `<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-600">
-              Tip: Save frequent travellers in the <strong>Master List</strong> tab for 1-click autofill during Tatkal rush.
-            </div>`;
+          : `<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-600">Tip: Save frequent travellers in <strong>Master List</strong> for 1-click autofill.</div>`;
 
-        body.innerHTML = `
-          ${masterPills}
+        body.innerHTML = `${masterPills}
           <div class="space-y-3">
             ${m.passengers.map((p, idx) => `
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-rail-900">Passenger ${idx + 1} ${idx === 0 ? '(Primary)' : ''}</span>
+                  <span class="text-xs font-bold text-rail-900">Passenger ${idx + 1}</span>
                   ${m.passengers.length > 1 ? `<button type="button" data-remove-pax="${p.id}" class="text-xs font-semibold text-rose-600 hover:underline">Remove</button>` : ''}
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                  <div class="sm:col-span-5">
-                    <input type="text" data-pax-field="name" data-pax-id="${p.id}" value="${escapeHtml(p.name)}" placeholder="Full Name" maxlength="32" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600" />
-                  </div>
-                  <div class="sm:col-span-2">
-                    <input type="number" data-pax-field="age" data-pax-id="${p.id}" value="${escapeHtml(p.age)}" placeholder="Age" min="1" max="125" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600" />
-                  </div>
-                  <div class="sm:col-span-2">
-                    <select data-pax-field="gender" data-pax-id="${p.id}" class="w-full h-9 px-2 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600">
-                      <option value="M" ${p.gender === 'M' ? 'selected' : ''}>Male</option>
-                      <option value="F" ${p.gender === 'F' ? 'selected' : ''}>Female</option>
-                      <option value="T" ${p.gender === 'T' ? 'selected' : ''}>Other</option>
-                    </select>
-                  </div>
-                  <div class="sm:col-span-3">
-                    <select data-pax-field="berth" data-pax-id="${p.id}" class="w-full h-9 px-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-rail-600">
-                      ${['No Preference', 'Lower', 'Middle', 'Upper', 'Side Lower', 'Side Upper', 'Window Side'].map((b) => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b}</option>`).join('')}
-                    </select>
-                  </div>
+                  <div class="sm:col-span-5"><input type="text" data-pax-field="name" data-pax-id="${p.id}" value="${escapeHtml(p.name)}" placeholder="Full Name" maxlength="32" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600" /></div>
+                  <div class="sm:col-span-2"><input type="number" data-pax-field="age" data-pax-id="${p.id}" value="${escapeHtml(p.age)}" placeholder="Age" min="1" max="125" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600" /></div>
+                  <div class="sm:col-span-2"><select data-pax-field="gender" data-pax-id="${p.id}" class="w-full h-9 px-2 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-rail-600"><option value="M" ${p.gender === 'M' ? 'selected' : ''}>Male</option><option value="F" ${p.gender === 'F' ? 'selected' : ''}>Female</option><option value="T" ${p.gender === 'T' ? 'selected' : ''}>Other</option></select></div>
+                  <div class="sm:col-span-3"><select data-pax-field="berth" data-pax-id="${p.id}" class="w-full h-9 px-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-rail-600">${['No Preference', 'Lower', 'Middle', 'Upper', 'Side Lower', 'Side Upper', 'Window Side'].map((b) => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
                 </div>
               </div>`).join('')}
           </div>
-          <div class="flex items-center justify-between gap-3">
-            <button type="button" id="addPaxBtn" ${m.passengers.length >= 4 ? 'disabled' : ''} class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors ${
-              m.passengers.length >= 4 ? 'border-slate-200 text-slate-400 cursor-not-allowed' : 'border-rail-600 text-rail-700 hover:bg-rail-50'
-            }">
-              + Add Passenger (${m.passengers.length}/4 max)
-            </button>
-          </div>
+          <button type="button" id="addPaxBtn" ${m.passengers.length >= maxPax ? 'disabled' : ''} class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border ${m.passengers.length >= maxPax ? 'border-slate-200 text-slate-400 cursor-not-allowed' : 'border-rail-600 text-rail-700 hover:bg-rail-50'}">+ Add Passenger (${m.passengers.length}/${maxPax} max)</button>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
-            <div>
-              <label for="bmMobile" class="block text-xs font-semibold text-slate-600 mb-1">Aadhaar-Linked Mobile Number</label>
-              <input id="bmMobile" type="tel" maxlength="10" value="${escapeHtml(m.mobile)}" placeholder="10-digit mobile number" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" />
-            </div>
+            <div><label for="bmMobile" class="block text-xs font-semibold text-slate-600 mb-1">Aadhaar-Linked Mobile</label><input id="bmMobile" type="tel" maxlength="10" value="${escapeHtml(m.mobile)}" placeholder="10-digit mobile number" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-rail-600" /></div>
             <div class="flex flex-col justify-center gap-1.5 pt-2 sm:pt-4">
-              <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input id="bmAutoUpgrade" type="checkbox" ${m.autoUpgrade ? 'checked' : ''} class="accent-rail-700" /> Consider for Auto Upgradation
-              </label>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input id="bmConfirmOnly" type="checkbox" ${m.confirmOnly ? 'checked' : ''} class="accent-rail-700" /> Book only if confirm berths allotted
-              </label>
+              <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer"><input id="bmAutoUpgrade" type="checkbox" ${m.autoUpgrade ? 'checked' : ''} class="accent-rail-700" /> Consider for Auto Upgradation</label>
+              <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer"><input id="bmConfirmOnly" type="checkbox" ${m.confirmOnly ? 'checked' : ''} class="accent-rail-700" /> Book only if confirm berths allotted</label>
             </div>
           </div>`;
 
-        footer.innerHTML = `
-          <div>
-            <div class="text-[11px] text-slate-500">Est. Total (${paxCount} pax)</div>
-            <div class="text-base font-extrabold text-slate-900 tabular-nums">${formatINR(totalAmt)}</div>
-          </div>
-          <button type="button" id="bmNextBtn" class="px-5 py-2.5 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-sm font-bold transition-colors">
-            Continue to Verification →
-          </button>`;
+        footer.innerHTML = `<div><div class="text-[11px] text-slate-500">Est. Total (${paxCount} pax)</div><div class="text-base font-extrabold text-slate-900 tabular-nums">${formatINR(totalAmt)}</div></div><button type="button" id="bmNextBtn" class="px-5 py-2.5 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-sm font-bold">Continue to Verification →</button>`;
 
-        // Bind step 1 listeners
-        body.querySelectorAll('[data-autofill-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const mp = state.masterList.find((x) => x.id === btn.dataset.autofillId);
-            if (!mp) return;
-            const emptySlot = m.passengers.find((p) => !p.name.trim());
-            if (emptySlot) {
-              emptySlot.name = mp.name; emptySlot.age = String(mp.age); emptySlot.gender = mp.gender; emptySlot.berth = mp.berth;
-            } else if (m.passengers.length < 4) {
-              m.passengers.push({ id: Date.now() + Math.random(), name: mp.name, age: String(mp.age), gender: mp.gender, berth: mp.berth });
-            } else {
-              showToast('Max 4 passengers allowed per Tatkal PNR.', 'amber');
-              return;
-            }
-            renderBookingModal();
-          });
-        });
-        body.querySelectorAll('[data-remove-pax]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            m.passengers = m.passengers.filter((p) => String(p.id) !== btn.dataset.removePax);
-            renderBookingModal();
-          });
-        });
-        body.querySelectorAll('[data-pax-field]').forEach((inp) => {
-          inp.addEventListener('input', (e) => {
-            const pax = m.passengers.find((p) => String(p.id) === e.target.dataset.paxId);
-            if (pax) pax[e.target.dataset.paxField] = e.target.value;
-          });
-        });
-        document.getElementById('addPaxBtn').addEventListener('click', () => {
-          if (m.passengers.length < 4) {
-            m.passengers.push({ id: Date.now(), name: '', age: '', gender: 'M', berth: 'No Preference' });
-            renderBookingModal();
-          }
-        });
+        body.querySelectorAll('[data-autofill-id]').forEach((btn) => btn.addEventListener('click', () => {
+          const mp = state.masterList.find((x) => x.id === btn.dataset.autofillId);
+          if (!mp) return;
+          const emptySlot = m.passengers.find((p) => !p.name.trim());
+          if (emptySlot) { emptySlot.name = mp.name; emptySlot.age = String(mp.age); emptySlot.gender = mp.gender; emptySlot.berth = mp.berth; }
+          else if (m.passengers.length < maxPax) m.passengers.push({ id: Date.now() + Math.random(), name: mp.name, age: String(mp.age), gender: mp.gender, berth: mp.berth });
+          else { showToast(`Max ${maxPax} passengers allowed.`, 'amber'); return; }
+          renderBookingModal();
+        }));
+        body.querySelectorAll('[data-remove-pax]').forEach((btn) => btn.addEventListener('click', () => { m.passengers = m.passengers.filter((p) => String(p.id) !== btn.dataset.removePax); renderBookingModal(); }));
+        body.querySelectorAll('[data-pax-field]').forEach((inp) => inp.addEventListener('input', (e) => {
+          const pax = m.passengers.find((p) => String(p.id) === e.target.dataset.paxId);
+          if (pax) pax[e.target.dataset.paxField] = e.target.value;
+        }));
+        document.getElementById('addPaxBtn').addEventListener('click', () => { if (m.passengers.length < maxPax) { m.passengers.push({ id: Date.now(), name: '', age: '', gender: 'M', berth: 'No Preference' }); renderBookingModal(); } });
         document.getElementById('bmMobile').addEventListener('input', (e) => { m.mobile = e.target.value.replace(/\D/g, '').slice(0, 10); e.target.value = m.mobile; });
         document.getElementById('bmAutoUpgrade').addEventListener('change', (e) => { m.autoUpgrade = e.target.checked; });
         document.getElementById('bmConfirmOnly').addEventListener('change', (e) => { m.confirmOnly = e.target.checked; });
         document.getElementById('bmNextBtn').addEventListener('click', () => {
-          const invalid = m.passengers.some((p) => !p.name.trim() || !Number(p.age) || Number(p.age) < 1 || Number(p.age) > 125);
-          if (invalid) { showToast('Enter valid name and age for every passenger.', 'error'); return; }
-          if (m.mobile.length !== 10) { showToast('Enter a valid 10-digit mobile number for OTP.', 'error'); return; }
-          m.step = 2;
-          renderBookingModal();
+          if (m.passengers.some((p) => !p.name.trim() || !Number(p.age) || Number(p.age) < 1 || Number(p.age) > 125)) { showToast('Enter valid name and age for every passenger.', 'error'); return; }
+          if (m.mobile.length !== 10) { showToast('Enter a valid 10-digit mobile number.', 'error'); return; }
+          m.step = 2; renderBookingModal();
         });
       } else if (m.step === 2) {
         body.innerHTML = `
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-2.5 text-xs text-emerald-900">
             <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
-            <span>Mandatory since July 2025: Enter the captcha and verify the Aadhaar-linked OTP sent to <strong>+91 ${escapeHtml(m.mobile)}</strong>.</span>
+            <span>Simulated Aadhaar-linked OTP verification for <strong>+91 ${escapeHtml(m.mobile)}</strong>.</span>
           </div>
-
           <div class="space-y-2">
             <label class="block text-xs font-semibold text-slate-600">Captcha Verification</label>
             <div class="flex items-center gap-2.5">
               <div class="captcha-box h-11 px-4 rounded-xl border border-slate-300 flex items-center justify-center font-extrabold text-lg text-rail-900">${m.captcha}</div>
-              <button type="button" id="refreshCaptchaBtn" class="h-11 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700" title="Refresh Captcha">
-                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-              </button>
+              <button type="button" id="refreshCaptchaBtn" class="h-11 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
               <input id="bmCaptchaInput" type="text" maxlength="6" value="${escapeHtml(m.captchaInput)}" placeholder="Type captcha" class="flex-1 h-11 px-3 rounded-xl border border-slate-300 text-sm uppercase font-semibold outline-none focus:border-rail-600" />
             </div>
           </div>
-
           <div class="space-y-2 pt-2 border-t border-slate-200">
             <div class="flex items-center justify-between gap-2">
-              <label class="block text-xs font-semibold text-slate-600">Aadhaar-Based OTP (Simulated)</label>
-              <button type="button" id="sendOtpBtn" class="text-xs font-bold px-3 py-1 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-rail-950 transition-colors">
-                ${m.otpSent ? 'Resend OTP' : 'Send Demo OTP'}
-              </button>
+              <label class="block text-xs font-semibold text-slate-600">Demo OTP</label>
+              <button type="button" id="sendOtpBtn" class="text-xs font-bold px-3 py-1 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-rail-950">${m.otpSent ? 'Resend OTP' : 'Send Demo OTP'}</button>
             </div>
-            ${m.otpSent ? `<div class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">Demo OTP for testing: <strong class="tabular-nums tracking-widest">${m.otpExpected}</strong></div>` : ''}
+            ${m.otpSent ? `<div class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">Demo OTP: <strong class="tabular-nums tracking-widest">${m.otpExpected}</strong></div>` : ''}
             <input id="bmOtpInput" type="text" maxlength="6" value="${escapeHtml(m.otpInput)}" placeholder="Enter 6-digit OTP" class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm font-bold tracking-widest tabular-nums outline-none focus:border-rail-600" />
           </div>`;
-
-        footer.innerHTML = `
-          <button type="button" id="bmBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50">← Back</button>
-          <button type="button" id="bmNextBtn" class="px-5 py-2.5 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-sm font-bold transition-colors">Verify &amp; Proceed to Pay →</button>`;
+        footer.innerHTML = `<button type="button" id="bmBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700">← Back</button><button type="button" id="bmNextBtn" class="px-5 py-2.5 rounded-xl bg-rail-900 hover:bg-rail-800 text-white text-sm font-bold">Verify &amp; Proceed to Pay →</button>`;
 
         document.getElementById('refreshCaptchaBtn').addEventListener('click', () => { m.captcha = genCaptcha(); renderBookingModal(); });
         document.getElementById('bmCaptchaInput').addEventListener('input', (e) => { m.captchaInput = e.target.value.toUpperCase(); e.target.value = m.captchaInput; });
         document.getElementById('bmOtpInput').addEventListener('input', (e) => { m.otpInput = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = m.otpInput; });
-        document.getElementById('sendOtpBtn').addEventListener('click', () => {
-          m.otpExpected = String(100000 + Math.floor(Math.random() * 900000));
-          m.otpSent = true;
-          showToast(`Demo OTP generated: ${m.otpExpected}`, 'amber');
-          renderBookingModal();
-        });
+        document.getElementById('sendOtpBtn').addEventListener('click', () => { m.otpExpected = String(100000 + Math.floor(Math.random() * 900000)); m.otpSent = true; showToast(`Demo OTP: ${m.otpExpected}`, 'amber'); renderBookingModal(); });
         document.getElementById('bmBackBtn').addEventListener('click', () => { m.step = 1; renderBookingModal(); });
         document.getElementById('bmNextBtn').addEventListener('click', () => {
-          if (m.captchaInput.trim().toUpperCase() !== m.captcha) { showToast('Captcha does not match. Please try again.', 'error'); return; }
+          if (m.captchaInput.trim().toUpperCase() !== m.captcha) { showToast('Captcha does not match.', 'error'); return; }
           if (!m.otpSent || m.otpInput !== m.otpExpected) { showToast('Click "Send Demo OTP" and enter the 6-digit code.', 'error'); return; }
-          m.step = 3;
-          renderBookingModal();
+          m.step = 3; renderBookingModal();
         });
       } else {
         const methods = [
@@ -1386,40 +1584,19 @@
         ];
         body.innerHTML = `
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-sm">
-            <div class="font-bold text-slate-900 mb-1">Fare Summary (${paxCount} ${paxCount === 1 ? 'Passenger' : 'Passengers'})</div>
-            <div class="flex justify-between text-slate-600"><span>Base Fare (${formatINR(m.baseFare)} × ${paxCount})</span><span class="tabular-nums font-semibold">${formatINR(m.baseFare * paxCount)}</span></div>
-            <div class="flex justify-between text-slate-600"><span>Tatkal Charge (${formatINR(m.tatkalCharge)} × ${paxCount})</span><span class="tabular-nums font-semibold">${formatINR(m.tatkalCharge * paxCount)}</span></div>
-            ${m.ptSurge ? `<div class="flex justify-between text-slate-600"><span>Dynamic PT Surge (${formatINR(m.ptSurge)} × ${paxCount})</span><span class="tabular-nums font-semibold">${formatINR(m.ptSurge * paxCount)}</span></div>` : ''}
+            <div class="font-bold text-slate-900 mb-1">Fare Summary (${paxCount} pax)</div>
+            <div class="flex justify-between text-slate-600"><span>Base Fare</span><span class="tabular-nums font-semibold">${formatINR(m.baseFare * paxCount)}</span></div>
+            ${m.tatkalCharge ? `<div class="flex justify-between text-slate-600"><span>Tatkal Charge</span><span class="tabular-nums font-semibold">${formatINR(m.tatkalCharge * paxCount)}</span></div>` : ''}
+            ${m.ptSurge ? `<div class="flex justify-between text-slate-600"><span>Dynamic PT Surge</span><span class="tabular-nums font-semibold">${formatINR(m.ptSurge * paxCount)}</span></div>` : ''}
             <div class="flex justify-between text-slate-600"><span>Convenience Fee (Simulated)</span><span class="tabular-nums font-semibold">${formatINR(convFee)}</span></div>
-            <div class="border-t border-slate-300 pt-2 flex justify-between text-base font-extrabold text-rail-900">
-              <span>Total Payable</span>
-              <span class="tabular-nums">${formatINR(totalAmt)}</span>
-            </div>
+            <div class="border-t border-slate-300 pt-2 flex justify-between text-base font-extrabold text-rail-900"><span>Total Payable</span><span class="tabular-nums">${formatINR(totalAmt)}</span></div>
           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${methods.map((pm) => `<button type="button" data-pm="${pm.id}" class="text-left rounded-xl border p-3 ${m.paymentMethod === pm.id ? 'border-rail-700 bg-rail-50 ring-1 ring-rail-600' : 'border-slate-200 bg-white hover:bg-slate-50'}"><div class="text-sm font-bold text-slate-900">${pm.label}</div><div class="text-[11px] text-slate-500">${pm.desc}</div></button>`).join('')}
+          </div>`;
+        footer.innerHTML = `<button type="button" id="bmBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700">← Back</button><button type="button" id="bmConfirmPayBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Confirm &amp; Book (${formatINR(totalAmt)})</button>`;
 
-          <div class="space-y-2">
-            <div class="text-xs font-semibold text-slate-600">Select Simulated Payment Method</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${methods.map((pm) => `
-                <button type="button" data-pm="${pm.id}" class="text-left rounded-xl border p-3 transition-colors ${
-                  m.paymentMethod === pm.id ? 'border-rail-700 bg-rail-50 ring-1 ring-rail-600' : 'border-slate-200 bg-white hover:bg-slate-50'
-                }">
-                  <div class="text-sm font-bold text-slate-900">${pm.label}</div>
-                  <div class="text-[11px] text-slate-500">${pm.desc}</div>
-                </button>`).join('')}
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-500">By confirming, you acknowledge no real payment is charged. Per IRCTC Tatkal rules, confirmed Tatkal tickets carry zero refund on cancellation.</p>`;
-
-        footer.innerHTML = `
-          <button type="button" id="bmBackBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50">← Back</button>
-          <button type="button" id="bmConfirmPayBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors">
-            Confirm &amp; Book (${formatINR(totalAmt)})
-          </button>`;
-
-        body.querySelectorAll('[data-pm]').forEach((btn) => {
-          btn.addEventListener('click', () => { m.paymentMethod = btn.dataset.pm; renderBookingModal(); });
-        });
+        body.querySelectorAll('[data-pm]').forEach((btn) => btn.addEventListener('click', () => { m.paymentMethod = btn.dataset.pm; renderBookingModal(); }));
         document.getElementById('bmBackBtn').addEventListener('click', () => { m.step = 2; renderBookingModal(); });
         document.getElementById('bmConfirmPayBtn').addEventListener('click', () => completeBooking(totalAmt, convFee));
       }
@@ -1431,37 +1608,20 @@
       if (!m) return;
       const pnr = genPnr();
       const status = m.avail.code === 'AVAILABLE' ? 'CNF' : 'TQWL';
-      const allocatedPax = m.passengers.map((p, idx) => ({
-        name: p.name.trim(),
-        age: Number(p.age),
-        gender: p.gender,
-        berthPref: p.berth,
-        status: status === 'CNF' ? assignCoachBerth(m.cls, idx, p.berth) : `TQWL/${m.avail.seats + idx}`,
-      }));
-
       const ticket = {
-        pnr,
-        status,
-        trainNo: m.train.number,
-        trainName: m.train.name,
-        fromCode: m.train.fromCode,
-        toCode: m.train.toCode,
-        dep: m.train.dep,
-        arr: m.train.arr,
-        date: m.date,
-        cls: m.cls,
-        quota: m.quota,
-        passengers: allocatedPax,
-        mobile: m.mobile,
-        baseFare: m.baseFare,
-        tatkalCharge: m.tatkalCharge,
-        ptSurge: m.ptSurge,
-        convFee,
-        totalAmt,
+        pnr, status,
+        trainNo: m.train.number, trainName: m.train.name,
+        fromCode: m.train.fromCode || m.train.from, toCode: m.train.toCode || m.train.to,
+        dep: m.train.dep, arr: m.train.arr, date: m.date,
+        cls: m.cls, quota: m.quota,
+        passengers: m.passengers.map((p, idx) => ({
+          name: p.name.trim(), age: Number(p.age), gender: p.gender, berthPref: p.berth,
+          status: status === 'CNF' ? assignCoachBerth(m.cls, idx, p.berth) : `TQWL/${m.avail.seats + idx}`,
+        })),
+        mobile: m.mobile, baseFare: m.baseFare, tatkalCharge: m.tatkalCharge, ptSurge: m.ptSurge, convFee, totalAmt,
         paymentMethod: m.paymentMethod,
         bookedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }),
       };
-
       state.bookings.unshift(ticket);
       safeSave(STORAGE_KEYS.bookings, state.bookings);
       updateNavCounts();
@@ -1471,7 +1631,7 @@
     }
 
     // =========================================================================
-    // 8. E-TICKET MODAL & MY BOOKINGS
+    // 9. E-TICKET MODAL & MY BOOKINGS
     // =========================================================================
     function openTicketModal(pnr) {
       const t = state.bookings.find((b) => b.pnr === pnr);
@@ -1482,309 +1642,295 @@
         : t.status === 'CANCELLED'
           ? '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">CANCELLED</span>'
           : '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">WAITLISTED (TQWL)</span>';
-
       document.getElementById('ticketModalBody').innerHTML = `
         <div class="flex items-start justify-between gap-2 pb-3 border-b border-dashed border-slate-300">
-          <div>
-            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Simulated PNR Number</div>
-            <div class="text-2xl font-extrabold tracking-widest text-rail-900 tabular-nums">${t.pnr}</div>
-          </div>
+          <div><div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Simulated PNR Number</div><div class="text-2xl font-extrabold tracking-widest text-rail-900 tabular-nums">${t.pnr}</div></div>
           ${statusBadge}
         </div>
         <div class="grid grid-cols-2 gap-3 text-sm">
-          <div>
-            <div class="text-[11px] text-slate-500">Train</div>
-            <div class="font-bold text-slate-900">${t.trainNo} ${escapeHtml(t.trainName)}</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500">Class / Quota</div>
-            <div class="font-bold text-slate-900">${t.cls} • ${t.quota === 'TQ' ? 'Tatkal' : 'Premium Tatkal'}</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500">Route</div>
-            <div class="font-bold text-slate-900">${t.fromCode} (${t.dep}) → ${t.toCode} (${t.arr})</div>
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-500">Journey Date</div>
-            <div class="font-bold text-slate-900">${formatDateHuman(t.date)}</div>
-          </div>
+          <div><div class="text-[11px] text-slate-500">Train</div><div class="font-bold text-slate-900">${escapeHtml(t.trainNo)} ${escapeHtml(t.trainName)}</div></div>
+          <div><div class="text-[11px] text-slate-500">Class / Quota</div><div class="font-bold text-slate-900">${t.cls} • ${t.quota}</div></div>
+          <div><div class="text-[11px] text-slate-500">Route</div><div class="font-bold text-slate-900">${escapeHtml(t.fromCode)} (${t.dep}) → ${escapeHtml(t.toCode)} (${t.arr})</div></div>
+          <div><div class="text-[11px] text-slate-500">Journey Date</div><div class="font-bold text-slate-900">${formatDateHuman(t.date)}</div></div>
         </div>
         <div class="rounded-xl border border-slate-200 overflow-hidden">
           <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700">Passengers (${t.passengers.length})</div>
           <div class="divide-y divide-slate-100">
-            ${t.passengers.map((p, i) => `
-              <div class="px-3 py-2 flex items-center justify-between text-xs sm:text-sm">
-                <div>
-                  <span class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(p.name)}</span>
-                  <span class="text-slate-500 ml-1">(${p.age}${p.gender})</span>
-                </div>
-                <span class="font-bold tabular-nums text-rail-900">${escapeHtml(p.status)}</span>
-              </div>`).join('')}
+            ${t.passengers.map((p, i) => `<div class="px-3 py-2 flex items-center justify-between text-xs sm:text-sm"><div><span class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(p.name)}</span> <span class="text-slate-500">(${p.age}${p.gender})</span></div><span class="font-bold tabular-nums text-rail-900">${escapeHtml(p.status)}</span></div>`).join('')}
           </div>
         </div>
         <div class="text-xs text-slate-500 flex flex-wrap justify-between gap-2 pt-2 border-t border-slate-200">
           <span>Paid via ${escapeHtml(t.paymentMethod)}: <strong class="text-slate-900">${formatINR(t.totalAmt)}</strong></span>
           <span>Booked: ${escapeHtml(t.bookedAt)} IST</span>
         </div>`;
-
       const el = document.getElementById('ticketModal');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      if (window.lucide) lucide.createIcons();
+      el.classList.remove('hidden'); el.classList.add('flex');
     }
 
     function closeTicketModal() {
       const el = document.getElementById('ticketModal');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+      el.classList.add('hidden'); el.classList.remove('flex');
     }
 
     function renderBookings() {
       const container = document.getElementById('bookingsContainer');
       if (!state.bookings.length) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 mx-auto flex items-center justify-center">
-              <i data-lucide="ticket" class="w-6 h-6"></i>
-            </div>
-            <div class="font-bold text-slate-900">No simulated bookings yet</div>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Search trains and complete the 3-step Tatkal checkout to test PNR generation and cancellation rules.</p>
-            <button id="goSearchFromEmpty" class="mt-1 px-4 py-2 rounded-xl bg-rail-900 text-white text-xs sm:text-sm font-semibold hover:bg-rail-800">Search Trains</button>
-          </div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2.5"><div class="font-bold text-slate-900">No simulated bookings yet</div><p class="text-xs sm:text-sm text-slate-500">Search any train or add your own in Manage Data, then complete checkout.</p><button id="goSearchFromEmpty" class="mt-1 px-4 py-2 rounded-xl bg-rail-900 text-white text-xs sm:text-sm font-semibold">Search Trains</button></div>`;
         document.getElementById('goSearchFromEmpty').addEventListener('click', () => setTab('search'));
-        if (window.lucide) lucide.createIcons();
         return;
       }
-
       container.innerHTML = state.bookings.map((t) => {
-        const badge = t.status === 'CNF'
-          ? 'bg-emerald-100 text-emerald-800'
-          : t.status === 'CANCELLED'
-            ? 'bg-rose-100 text-rose-800'
-            : 'bg-amber-100 text-amber-800';
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-sm text-rail-900 tabular-nums">PNR: ${t.pnr}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badge}">${t.status}</span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${t.cls} • ${t.quota}</span>
-              </div>
-              <div class="font-bold text-slate-900 text-sm sm:text-base">${t.trainNo} ${escapeHtml(t.trainName)}</div>
-              <div class="text-xs text-slate-500">${t.fromCode} (${t.dep}) → ${t.toCode} (${t.arr}) • ${formatDateHuman(t.date)} • ${t.passengers.length} pax • ${formatINR(t.totalAmt)}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button data-view-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg bg-rail-900 text-white text-xs font-semibold hover:bg-rail-800">View e-Ticket</button>
-              <button data-copy-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">Copy PNR</button>
-              ${t.status !== 'CANCELLED' ? `<button data-cancel-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 bg-rose-50 text-xs font-semibold hover:bg-rose-100">Cancel</button>` : ''}
-            </div>
-          </div>`;
+        const badge = t.status === 'CNF' ? 'bg-emerald-100 text-emerald-800' : t.status === 'CANCELLED' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
+        return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-sm text-rail-900 tabular-nums">PNR: ${t.pnr}</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badge}">${t.status}</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${t.cls} • ${t.quota}</span></div>
+            <div class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(t.trainNo)} ${escapeHtml(t.trainName)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(t.fromCode)} (${t.dep}) → ${escapeHtml(t.toCode)} (${t.arr}) • ${formatDateHuman(t.date)} • ${t.passengers.length} pax • ${formatINR(t.totalAmt)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-view-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg bg-rail-900 text-white text-xs font-semibold">View e-Ticket</button>
+            <button data-copy-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold">Copy PNR</button>
+            ${t.status !== 'CANCELLED' ? `<button data-cancel-pnr="${t.pnr}" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 bg-rose-50 text-xs font-semibold">Cancel</button>` : ''}
+          </div>
+        </div>`;
       }).join('');
-
       container.querySelectorAll('[data-view-pnr]').forEach((btn) => btn.addEventListener('click', () => openTicketModal(btn.dataset.viewPnr)));
       container.querySelectorAll('[data-copy-pnr]').forEach((btn) => btn.addEventListener('click', () => copyText(btn.dataset.copyPnr, `PNR ${btn.dataset.copyPnr} copied!`)));
       container.querySelectorAll('[data-cancel-pnr]').forEach((btn) => btn.addEventListener('click', () => {
         const b = state.bookings.find((x) => x.pnr === btn.dataset.cancelPnr);
         if (!b) return;
-        const wasCnf = b.status === 'CNF';
+        const wasCnf = b.status === 'CNF' && b.quota !== 'GN';
         b.status = 'CANCELLED';
         safeSave(STORAGE_KEYS.bookings, state.bookings);
-        showToast(wasCnf ? 'Ticket cancelled. Per IRCTC Tatkal rules, refund is ₹0 for confirmed tickets.' : 'Waitlisted ticket cancelled. Base fare refunded minus clerkage.', wasCnf ? 'amber' : 'success');
+        showToast(wasCnf ? 'Cancelled. Refund is ₹0 for confirmed Tatkal tickets.' : 'Ticket cancelled. Base fare refunded minus clerkage.', wasCnf ? 'amber' : 'success');
         renderBookings();
       }));
-      if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 9. MASTER LIST CRUD
+    // 10. MASTER LIST CRUD
     // =========================================================================
     function renderMasterList() {
       const container = document.getElementById('masterListContainer');
       if (!state.masterList.length) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
-            <div class="font-bold text-slate-800">Your Master List is empty</div>
-            <p class="text-xs text-slate-500">Add passengers using the form on the left, or click "Load Sample Passengers" to test 1-click autofill.</p>
-          </div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2"><div class="font-bold text-slate-800">Your Master List is empty</div><p class="text-xs text-slate-500">Add passengers using the form on the left, or load sample passengers.</p></div>`;
         return;
       }
-
       container.innerHTML = state.masterList.map((mp) => `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(mp.name)}</div>
-            <div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <span>${mp.age} yrs • ${mp.gender === 'M' ? 'Male' : mp.gender === 'F' ? 'Female' : 'Other'}</span>
-              <span>• Berth: ${escapeHtml(mp.berth)}</span>
-              <span>• ${escapeHtml(mp.idType)}${mp.idLast4 ? ` (••${escapeHtml(mp.idLast4)})` : ''}</span>
-            </div>
+            <div class="text-xs text-slate-500 mt-0.5">${mp.age} yrs • ${mp.gender === 'M' ? 'Male' : mp.gender === 'F' ? 'Female' : 'Other'} • Berth: ${escapeHtml(mp.berth)} • ${escapeHtml(mp.idType)}${mp.idLast4 ? ` (••${escapeHtml(mp.idLast4)})` : ''}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button data-edit-mp="${mp.id}" class="p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50" title="Edit">
-              <i data-lucide="pencil" class="w-4 h-4"></i>
-            </button>
-            <button data-del-mp="${mp.id}" class="p-2 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50" title="Delete">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <button data-edit-mp="${mp.id}" class="p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button data-del-mp="${mp.id}" class="p-2 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         </div>`).join('');
-
-      container.querySelectorAll('[data-edit-mp]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mp = state.masterList.find((x) => x.id === btn.dataset.editMp);
-          if (!mp) return;
-          document.getElementById('editMasterId').value = mp.id;
-          document.getElementById('mName').value = mp.name;
-          document.getElementById('mAge').value = mp.age;
-          document.getElementById('mGender').value = mp.gender;
-          document.getElementById('mBerth').value = mp.berth;
-          document.getElementById('mIdType').value = mp.idType;
-          document.getElementById('mIdLast4').value = mp.idLast4 || '';
-          document.getElementById('masterFormTitle').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-rail-600"></i> Edit Passenger';
-          document.getElementById('saveMasterBtn').textContent = 'Update Passenger';
-          document.getElementById('cancelMasterEditBtn').classList.remove('hidden');
-          if (window.lucide) lucide.createIcons();
-        });
-      });
-      container.querySelectorAll('[data-del-mp]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.masterList = state.masterList.filter((x) => x.id !== btn.dataset.delMp);
-          safeSave(STORAGE_KEYS.master, state.masterList);
-          updateNavCounts();
-          renderMasterList();
-          showToast('Passenger removed from Master List.', 'info');
-        });
-      });
+      container.querySelectorAll('[data-edit-mp]').forEach((btn) => btn.addEventListener('click', () => {
+        const mp = state.masterList.find((x) => x.id === btn.dataset.editMp);
+        if (!mp) return;
+        document.getElementById('editMasterId').value = mp.id;
+        document.getElementById('mName').value = mp.name;
+        document.getElementById('mAge').value = mp.age;
+        document.getElementById('mGender').value = mp.gender;
+        document.getElementById('mBerth').value = mp.berth;
+        document.getElementById('mIdType').value = mp.idType;
+        document.getElementById('mIdLast4').value = mp.idLast4 || '';
+        document.getElementById('saveMasterBtn').textContent = 'Update Passenger';
+        document.getElementById('cancelMasterEditBtn').classList.remove('hidden');
+      }));
+      container.querySelectorAll('[data-del-mp]').forEach((btn) => btn.addEventListener('click', () => {
+        state.masterList = state.masterList.filter((x) => x.id !== btn.dataset.delMp);
+        safeSave(STORAGE_KEYS.master, state.masterList);
+        updateNavCounts(); renderMasterList(); showToast('Passenger removed.', 'info');
+      }));
       if (window.lucide) lucide.createIcons();
     }
 
     function resetMasterForm() {
       document.getElementById('masterForm').reset();
       document.getElementById('editMasterId').value = '';
-      document.getElementById('masterFormTitle').innerHTML = '<i data-lucide="user-plus" class="w-4 h-4 text-rail-600"></i> Add Passenger';
       document.getElementById('saveMasterBtn').textContent = 'Save Passenger';
       document.getElementById('cancelMasterEditBtn').classList.add('hidden');
-      if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 10. CALCULATOR, WINDOW CHECKER & CHART.JS
+    // 11. CALCULATOR, WINDOW CHECKER & CHART.JS
     // =========================================================================
     function renderCalculator() {
       const { cls, baseFare } = state.calc;
-      const res = calcTatkalCharge(cls, baseFare);
-      const total = baseFare + res.charge;
-      const capNote = res.wasMin
-        ? `Clamped up to minimum cap (${formatINR(res.rule.min)})`
-        : res.wasMax
-          ? `Capped at maximum limit (${formatINR(res.rule.max)})`
-          : `Exact ${Math.round(res.rule.pct * 100)}% of base fare`;
-
+      const res = calcTatkalCharge(cls, baseFare, 'TQ');
+      const capNote = res.wasMin ? `Clamped up to min cap (${formatINR(res.rule.min)})` : res.wasMax ? `Capped at max limit (${formatINR(res.rule.max)})` : `Exact ${Math.round(res.rule.pct * 100)}% of base fare`;
       document.getElementById('calcOutput').innerHTML = `
         <div class="flex justify-between"><span class="text-slate-600">Base Fare (${cls})</span><span class="font-bold tabular-nums">${formatINR(baseFare)}</span></div>
         <div class="flex justify-between"><span class="text-slate-600">Formula (${Math.round(res.rule.pct * 100)}% raw)</span><span class="tabular-nums text-slate-700">${formatINR(res.raw)}</span></div>
         <div class="flex justify-between"><span class="text-slate-600">Applicable Tatkal Charge</span><span class="font-bold text-saffron-600 tabular-nums">${formatINR(res.charge)}</span></div>
         <div class="text-[11px] text-slate-500">${capNote} • Range: ${formatINR(res.rule.min)} – ${formatINR(res.rule.max)}</div>
-        <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-extrabold text-rail-900">
-          <span>Total Tatkal Fare</span>
-          <span class="tabular-nums">${formatINR(total)}</span>
-        </div>
+        <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-extrabold text-rail-900"><span>Total Tatkal Fare</span><span class="tabular-nums">${formatINR(baseFare + res.charge)}</span></div>
         <div class="text-[11px] font-semibold text-emerald-700">Booking opens D-1 at ${res.rule.openTime}</div>`;
     }
 
     function renderWindowChecker() {
       const dateInput = document.getElementById('windowCheckDate');
       if (!dateInput.value) dateInput.value = getTomorrowIso();
-      const openDate = getDayBeforeIso(dateInput.value);
-      const openStr = formatDateHuman(openDate);
+      const openStr = formatDateHuman(getDayBeforeIso(dateInput.value));
       document.getElementById('windowCheckOutput').innerHTML = `
-        <div class="rounded-xl bg-rail-50 border border-rail-100 p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-rail-700">AC Classes (2A, 3A, 3E, CC, EC)</div>
-          <div class="text-base font-extrabold text-rail-900 mt-1">${openStr} at 10:00 AM IST</div>
-          <div class="text-xs text-slate-600 mt-0.5">Agent-free window: 10:00 AM – 10:30 AM IST</div>
-        </div>
-        <div class="rounded-xl bg-saffron-50 border border-amber-200 p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Non-AC Classes (SL, 2S)</div>
-          <div class="text-base font-extrabold text-slate-900 mt-1">${openStr} at 11:00 AM IST</div>
-          <div class="text-xs text-slate-600 mt-0.5">Agent-free window: 11:00 AM – 11:30 AM IST</div>
-        </div>`;
+        <div class="rounded-xl bg-rail-50 border border-rail-100 p-4"><div class="text-xs font-bold uppercase tracking-wider text-rail-700">AC Classes (2A, 3A, 3E, CC, EC)</div><div class="text-base font-extrabold text-rail-900 mt-1">${openStr} at 10:00 AM IST</div><div class="text-xs text-slate-600 mt-0.5">Agent-free window: 10:00 AM – 10:30 AM IST</div></div>
+        <div class="rounded-xl bg-saffron-50 border border-amber-200 p-4"><div class="text-xs font-bold uppercase tracking-wider text-amber-800">Non-AC Classes (SL, 2S)</div><div class="text-base font-extrabold text-slate-900 mt-1">${openStr} at 11:00 AM IST</div><div class="text-xs text-slate-600 mt-0.5">Agent-free window: 11:00 AM – 11:30 AM IST</div></div>`;
     }
 
     function renderTatkalChart() {
       const canvas = document.getElementById('tatkalCapChart');
       if (!canvas || typeof Chart === 'undefined') return;
       if (state.chartInstance) state.chartInstance.destroy();
-
-      const labels = ['2S', 'SL', 'CC', '3A / 3E', '2A', 'EC'];
-      const mins = [10, 100, 125, 300, 400, 400];
-      const maxs = [15, 200, 225, 400, 500, 500];
-
       state.chartInstance = new Chart(canvas, {
         type: 'bar',
         data: {
-          labels,
+          labels: ['2S', 'SL', 'CC', '3A / 3E', '2A', 'EC'],
           datasets: [
-            { label: 'Min Charge (₹)', data: mins, backgroundColor: '#1d4ed8', borderRadius: 6 },
-            { label: 'Max Charge (₹)', data: maxs, backgroundColor: '#f59e0b', borderRadius: 6 },
+            { label: 'Min Charge (₹)', data: [10, 100, 125, 300, 400, 400], backgroundColor: '#1d4ed8', borderRadius: 6 },
+            { label: 'Max Charge (₹)', data: [15, 200, 225, 400, 500, 500], backgroundColor: '#f59e0b', borderRadius: 6 },
           ],
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', labels: { font: { family: 'Inter', size: 12 } } },
-            tooltip: {
-              callbacks: { label: (ctx) => `${ctx.dataset.label}: ₹${ctx.parsed.y}` },
-            },
-          },
-          scales: {
-            y: { beginAtZero: true, ticks: { callback: (v) => `₹${v}` } },
-          },
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ₹${ctx.parsed.y}` } } },
+          scales: { y: { beginAtZero: true, ticks: { callback: (v) => `₹${v}` } } },
         },
       });
     }
 
     // =========================================================================
-    // 11. EVENT WIRING & INIT
+    // 12. INIT & EVENT WIRING
     // =========================================================================
     function init() {
-      // Nav
-      document.getElementById('brandBtn').addEventListener('click', () => setTab('search'));
-      document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach((btn) => {
-        btn.addEventListener('click', () => setTab(btn.dataset.tab));
-      });
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('mobileNav').classList.toggle('hidden');
-      });
-
-      // Search controls
+      renderStationDatalist();
       syncSearchInputs();
-      document.getElementById('fromStation').addEventListener('change', (e) => { state.search.from = e.target.value; renderTrains(); });
-      document.getElementById('toStation').addEventListener('change', (e) => { state.search.to = e.target.value; renderTrains(); });
+
+      document.getElementById('brandBtn').addEventListener('click', () => setTab('search'));
+      document.getElementById('openDataSettingsQuick').addEventListener('click', () => setTab('data'));
+      document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
+
+      // Search bindings
+      document.getElementById('fromInput').addEventListener('change', (e) => { state.search.from = extractStationCode(e.target.value); renderTrains(); });
+      document.getElementById('toInput').addEventListener('change', (e) => { state.search.to = extractStationCode(e.target.value); renderTrains(); });
       document.getElementById('journeyDate').addEventListener('change', (e) => { state.search.date = e.target.value || getTomorrowIso(); renderTrains(); });
       document.getElementById('quotaSelect').addEventListener('change', (e) => { state.search.quota = e.target.value; renderTrains(); });
       document.getElementById('sortTrainsSelect').addEventListener('change', (e) => { state.search.sort = e.target.value; renderTrains(); });
+      document.getElementById('trainQueryInput').addEventListener('input', (e) => { state.search.query = e.target.value; renderTrains(); });
+      document.getElementById('timeSlotFilter').addEventListener('change', (e) => { state.search.timeSlot = e.target.value; renderTrains(); });
+      document.getElementById('showAllToggle').addEventListener('change', (e) => { state.search.showAll = e.target.checked; renderTrains(); });
+      document.getElementById('quickClearBtn').addEventListener('click', () => {
+        state.search.query = ''; state.search.timeSlot = 'ALL'; state.search.classFilter = 'ALL'; state.search.showAll = false;
+        syncSearchInputs(); renderTrains();
+      });
       document.getElementById('swapStationsBtn').addEventListener('click', () => {
         const tmp = state.search.from; state.search.from = state.search.to; state.search.to = tmp;
         syncSearchInputs(); renderTrains();
       });
-      document.getElementById('refreshAvailBtn').addEventListener('click', () => {
-        state.availabilitySeed += 1;
-        renderTrains();
-        showToast('Simulated availability refreshed.', 'info');
+      document.getElementById('refreshAvailBtn').addEventListener('click', () => { state.availabilitySeed += 1; renderTrains(); showToast('Simulated availability refreshed.', 'info'); });
+      document.querySelectorAll('.quick-route').forEach((btn) => btn.addEventListener('click', () => {
+        const [f, t] = btn.dataset.route.split('-');
+        state.search.from = f; state.search.to = t; state.search.classFilter = 'ALL'; state.search.showAll = false; state.search.query = '';
+        syncSearchInputs(); renderTrains();
+      }));
+      document.querySelectorAll('.cls-chip').forEach((btn) => btn.addEventListener('click', () => { state.search.classFilter = btn.dataset.cls; renderTrains(); }));
+
+      // Manage Data bindings
+      document.getElementById('fetchApiBtn').addEventListener('click', () => fetchFromRemoteApi(document.getElementById('apiUrlInput').value));
+      document.getElementById('clearApiBtn').addEventListener('click', () => {
+        state.apiUrl = ''; safeSave(STORAGE_KEYS.apiUrl, ''); updateNavCounts(); renderManageData();
+        showToast('Disconnected remote API. Using local editable store.', 'info');
       });
-      document.querySelectorAll('.quick-route').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const [f, t] = btn.dataset.route.split('-');
-          state.search.from = f; state.search.to = t; state.search.classFilter = 'ALL';
-          syncSearchInputs(); renderTrains();
+      document.getElementById('manageTrainSearch').addEventListener('input', (e) => { state.manageFilter = e.target.value; renderManageData(); });
+      document.getElementById('cancelTrainEditBtn').addEventListener('click', resetTrainForm);
+      document.getElementById('stationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('sCode').value.trim().toUpperCase();
+        const name = document.getElementById('sName').value.trim();
+        if (!code || !name) return;
+        state.stations[code] = name;
+        safeSave(STORAGE_KEYS.stations, state.stations);
+        renderStationDatalist(); renderManageData();
+        document.getElementById('stationForm').reset();
+        showToast(`Added station ${name} (${code}).`, 'success');
+      });
+      document.getElementById('trainForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const origNo = document.getElementById('editTrainOriginalNo').value;
+        const number = document.getElementById('tNumber').value.trim();
+        const name = document.getElementById('tName').value.trim();
+        const from = extractStationCode(document.getElementById('tFrom').value);
+        const to = extractStationCode(document.getElementById('tTo').value);
+        const dep = document.getElementById('tDep').value;
+        const arr = document.getElementById('tArr').value;
+        const durLabel = document.getElementById('tDurLabel').value.trim();
+        const runs = document.getElementById('tRuns').value.trim();
+        const tag = document.getElementById('tTag').value.trim();
+        const classes = {};
+        ALL_CLASSES.forEach((c) => {
+          const val = Number(document.getElementById(`fc_${c}`).value);
+          if (val > 0) classes[c] = val;
         });
+        if (!Object.keys(classes).length) { showToast('Enter a base fare for at least one class.', 'error'); return; }
+        const entry = { number, name, from, to, fromCode: from, toCode: to, dep, arr, durMin: parseDurationMins(dep, arr), durLabel, runs, classes, ...(tag ? { tag } : {}) };
+        if (origNo) {
+          state.trains = state.trains.map((x) => (x.number === origNo ? entry : x));
+          showToast(`Updated train ${number}.`, 'success');
+        } else {
+          state.trains = state.trains.filter((x) => x.number !== number);
+          state.trains.unshift(entry);
+          showToast(`Added train ${number} (${from} → ${to}).`, 'success');
+        }
+        if (!state.stations[from]) state.stations[from] = from;
+        if (!state.stations[to]) state.stations[to] = to;
+        safeSave(STORAGE_KEYS.stations, state.stations);
+        safeSave(STORAGE_KEYS.trains, state.trains);
+        renderStationDatalist(); updateNavCounts(); resetTrainForm(); renderManageData();
       });
-      document.querySelectorAll('.cls-chip').forEach((btn) => {
-        btn.addEventListener('click', () => { state.search.classFilter = btn.dataset.cls; renderTrains(); });
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ stations: state.stations, trains: state.trains }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'railblitz-data.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Exported railblitz-data.json!', 'success');
+      });
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed.stations && typeof parsed.stations === 'object') state.stations = parsed.stations;
+            if (Array.isArray(parsed.trains)) state.trains = parsed.trains;
+            safeSave(STORAGE_KEYS.stations, state.stations);
+            safeSave(STORAGE_KEYS.trains, state.trains);
+            renderStationDatalist(); updateNavCounts(); renderManageData();
+            showToast(`Imported ${state.trains.length} trains and ${Object.keys(state.stations).length} stations!`, 'success');
+          } catch (err) {
+            showToast('Invalid JSON file format.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+        state.stations = { ...DEFAULT_STATIONS };
+        state.trains = DEFAULT_TRAINS.map((t) => ({ ...t, classes: { ...t.classes } }));
+        state.apiUrl = '';
+        safeSave(STORAGE_KEYS.stations, state.stations);
+        safeSave(STORAGE_KEYS.trains, state.trains);
+        safeSave(STORAGE_KEYS.apiUrl, '');
+        renderStationDatalist(); updateNavCounts(); renderManageData();
+        showToast('Restored default 30 stations & 22 trains.', 'info');
       });
 
-      // Master List form
+      // Master List bindings
       document.getElementById('masterForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('editMasterId').value;
@@ -1797,66 +1943,40 @@
           idType: document.getElementById('mIdType').value,
           idLast4: document.getElementById('mIdLast4').value.replace(/\D/g, '').slice(0, 4),
         };
-        if (!entry.name || entry.age < 1 || entry.age > 125) {
-          showToast('Please enter a valid name and age.', 'error');
-          return;
-        }
-        if (editId) {
-          state.masterList = state.masterList.map((x) => (x.id === editId ? entry : x));
-          showToast('Passenger updated.', 'success');
-        } else {
-          state.masterList.push(entry);
-          showToast('Passenger saved to Master List.', 'success');
-        }
+        if (editId) { state.masterList = state.masterList.map((x) => (x.id === editId ? entry : x)); showToast('Passenger updated.', 'success'); }
+        else { state.masterList.push(entry); showToast('Passenger saved.', 'success'); }
         safeSave(STORAGE_KEYS.master, state.masterList);
-        updateNavCounts();
-        resetMasterForm();
-        renderMasterList();
+        updateNavCounts(); resetMasterForm(); renderMasterList();
       });
       document.getElementById('cancelMasterEditBtn').addEventListener('click', resetMasterForm);
       document.getElementById('loadSampleMasterBtn').addEventListener('click', () => {
-        const samples = [
+        [
           { id: 's1', name: 'Sample Passenger 1', age: 29, gender: 'M', berth: 'Lower', idType: 'Aadhaar Card', idLast4: '0001' },
           { id: 's2', name: 'Sample Passenger 2', age: 26, gender: 'F', berth: 'Side Lower', idType: 'Aadhaar Card', idLast4: '0002' },
-        ];
-        samples.forEach((s) => {
-          if (!state.masterList.some((x) => x.id === s.id)) state.masterList.push(s);
-        });
+        ].forEach((s) => { if (!state.masterList.some((x) => x.id === s.id)) state.masterList.push(s); });
         safeSave(STORAGE_KEYS.master, state.masterList);
-        updateNavCounts();
-        renderMasterList();
-        showToast('Sample passengers added for autofill testing.', 'success');
+        updateNavCounts(); renderMasterList(); showToast('Sample passengers added.', 'success');
       });
 
-      // Calculator controls
+      // Calculator bindings
       document.getElementById('calcClass').addEventListener('change', (e) => { state.calc.cls = e.target.value; renderCalculator(); });
       document.getElementById('calcBaseFare').addEventListener('input', (e) => {
         const val = Math.max(50, Math.min(5000, Number(e.target.value) || 50));
-        state.calc.baseFare = val;
-        document.getElementById('calcBaseSlider').value = Math.min(3500, val);
-        renderCalculator();
+        state.calc.baseFare = val; document.getElementById('calcBaseSlider').value = Math.min(3500, val); renderCalculator();
       });
       document.getElementById('calcBaseSlider').addEventListener('input', (e) => {
-        state.calc.baseFare = Number(e.target.value);
-        document.getElementById('calcBaseFare').value = state.calc.baseFare;
-        renderCalculator();
+        state.calc.baseFare = Number(e.target.value); document.getElementById('calcBaseFare').value = state.calc.baseFare; renderCalculator();
       });
       document.getElementById('windowCheckDate').value = getTomorrowIso();
       document.getElementById('windowCheckDate').addEventListener('change', renderWindowChecker);
 
       // Modals
       document.getElementById('closeBookingModal').addEventListener('click', closeBookingModal);
-      document.getElementById('bookingModal').addEventListener('click', (e) => {
-        if (e.target.id === 'bookingModal') closeBookingModal();
-      });
+      document.getElementById('bookingModal').addEventListener('click', (e) => { if (e.target.id === 'bookingModal') closeBookingModal(); });
       document.getElementById('closeTicketModal').addEventListener('click', closeTicketModal);
       document.getElementById('closeTicketDoneBtn').addEventListener('click', closeTicketModal);
-      document.getElementById('copyTicketPnrBtn').addEventListener('click', () => {
-        if (state.activeTicketPnr) copyText(state.activeTicketPnr, `PNR ${state.activeTicketPnr} copied!`);
-      });
-      document.getElementById('ticketModal').addEventListener('click', (e) => {
-        if (e.target.id === 'ticketModal') closeTicketModal();
-      });
+      document.getElementById('copyTicketPnrBtn').addEventListener('click', () => { if (state.activeTicketPnr) copyText(state.activeTicketPnr, `PNR ${state.activeTicketPnr} copied!`); });
+      document.getElementById('ticketModal').addEventListener('click', (e) => { if (e.target.id === 'ticketModal') closeTicketModal(); });
 
       updateNavCounts();
       setTab('search');
